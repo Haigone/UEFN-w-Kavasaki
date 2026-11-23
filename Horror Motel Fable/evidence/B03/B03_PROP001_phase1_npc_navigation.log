@@ -1,0 +1,110 @@
+11:40:35.415 [R3-NPC] spawning proof NPC
+11:40:35.594 [R3-NPC] spawned
+11:40:37.633 [R3-NPC] leg reception: Unreachable in 0.033396s, miss 1565.787584cm, z=463.399998
+11:40:37.700 [R3-NPC] leg stair foot: Unreachable in 0.066788s, miss 1963.674046cm, z=463.399998
+11:40:37.767 [R3-NPC] leg landing: Unreachable in 0.066791s, miss 1852.869871cm, z=463.399998
+11:40:37.833 [R3-NPC] leg upper landing: Unreachable in 0.066789s, miss 1837.086759cm, z=463.399998
+11:40:37.900 [R3-NPC] leg north balcony: Unreachable in 0.066788s, miss 1965.289485cm, z=463.399998
+11:40:37.967 [R3-NPC] leg east balcony N: Unreachable in 0.066791s, miss 2403.323274cm, z=463.399998
+11:40:38.034 [R3-NPC] leg east balcony S: Unreachable in 0.066790s, miss 3956.761651cm, z=463.399998
+11:40:38.100 [R3-NPC] leg west balcony S: Unreachable in 0.066788s, miss 4015.963491cm, z=463.399998
+11:40:38.167 [R3-NPC] leg back to stair top: Unreachable in 0.066788s, miss 1837.086759cm, z=463.399998
+11:40:38.234 [R3-NPC] leg back to ground: Unreachable in 0.066788s, miss 1963.674046cm, z=463.399998
+11:40:38.300 [R3-NPC] leg storage: Unreachable in 0.066746s, miss 1002.292751cm, z=463.399998
+11:40:38.367 [R3-NPC] leg east corridor: Unreachable in 0.066790s, miss 3937.513906cm, z=463.399998
+11:40:38.367 [R3-NPC] DONE reached 0/12
+11:43:45.609 [R3-NPC] spawning proof NPC
+11:43:45.755 [R3-NPC] spawned
+11:43:47.794 [R3-NPC] leg reception: Unreachable in 0.033396s, miss 1565.787584cm, z=463.399998
+11:43:47.861 [R3-NPC] leg stair foot: Unreachable in 0.066793s, miss 1963.674046cm, z=463.399998
+11:43:47.928 [R3-NPC] leg landing: Unreachable in 0.066791s, miss 1852.869871cm, z=463.399998
+11:43:47.995 [R3-NPC] leg upper landing: Unreachable in 0.066793s, miss 1837.086759cm, z=463.399998
+11:43:48.061 [R3-NPC] leg north balcony: Unreachable in 0.066794s, miss 1965.289485cm, z=463.399998
+11:43:48.128 [R3-NPC] leg east balcony N: Unreachable in 0.066790s, miss 2403.323274cm, z=463.399998
+11:43:48.195 [R3-NPC] leg east balcony S: Unreachable in 0.066792s, miss 3956.761651cm, z=463.399998
+11:43:48.262 [R3-NPC] leg west balcony S: Unreachable in 0.066794s, miss 4015.963491cm, z=463.399998
+11:43:48.328 [R3-NPC] leg back to stair top: Unreachable in 0.066793s, miss 1837.086759cm, z=463.399998
+11:43:48.395 [R3-NPC] leg back to ground: Unreachable in 0.066792s, miss 1963.674046cm, z=463.399998
+11:43:48.462 [R3-NPC] leg storage: Unreachable in 0.066792s, miss 1002.292751cm, z=463.399998
+11:43:48.529 [R3-NPC] leg east corridor: Unreachable in 0.066790s, miss 3937.513906cm, z=463.399998
+11:43:48.529 [R3-NPC] DONE reached 0/12
+11:46:50.259 [R3-NPC] spawning proof NPC
+11:46:50.406 [R3-NPC] spawned
+11:46:52.445 [R3-NPC] leg reception: Unreachable in 0.033395s, miss 1565.787584cm, z=463.399998
+11:46:52.512 [R3-NPC] leg stair foot: Unreachable in 0.066789s, miss 1963.674046cm, z=463.399998
+11:46:52.578 [R3-NPC] leg landing: Unreachable in 0.066790s, miss 1852.869871cm, z=463.399998
+11:46:52.645 [R3-NPC] leg upper landing: Unreachable in 0.066787s, miss 1837.086759cm, z=463.399998
+11:46:52.712 [R3-NPC] leg north balcony: Unreachable in 0.066761s, miss 1965.289485cm, z=463.399998
+11:46:52.779 [R3-NPC] leg east balcony N: Unreachable in 0.066790s, miss 2403.323274cm, z=463.399998
+11:46:52.845 [R3-NPC] leg east balcony S: Unreachable in 0.066791s, miss 3956.761651cm, z=463.399998
+11:46:52.912 [R3-NPC] leg west balcony S: Unreachable in 0.066791s, miss 4015.963491cm, z=463.399998
+11:46:52.979 [R3-NPC] leg back to stair top: Unreachable in 0.066790s, miss 1837.086759cm, z=463.399998
+11:46:53.046 [R3-NPC] leg back to ground: Unreachable in 0.066792s, miss 1963.674046cm, z=463.399998
+11:46:53.113 [R3-NPC] leg storage: Unreachable in 0.066789s, miss 1002.292751cm, z=463.399998
+11:46:53.179 [R3-NPC] leg east corridor: Unreachable in 0.066789s, miss 3937.513906cm, z=463.399998
+11:46:53.179 [R3-NPC] DONE reached 0/12
+11:53:39.726 [R3-NPC] spawning proof NPC
+11:53:39.907 [R3-NPC] spawned
+11:53:55.670 [R3-NPC] leg near 3m S: Reached in 0.734701s, miss 124.408117cm, z=463.399998
+11:53:57.073 [R3-NPC] leg near 3m N: Reached in 1.402545s, miss 121.782622cm, z=463.399998
+11:53:57.139 [R3-NPC] leg reception: Unreachable in 0.066792s, miss 1550.175416cm, z=463.399998
+11:53:57.206 [R3-NPC] leg stair foot: Unreachable in 0.066797s, miss 2001.821414cm, z=463.399998
+11:53:57.273 [R3-NPC] leg landing: Unreachable in 0.066791s, miss 1848.962592cm, z=463.399998
+11:53:57.340 [R3-NPC] leg upper landing: Unreachable in 0.066792s, miss 1879.033445cm, z=463.399998
+11:53:57.407 [R3-NPC] leg north balcony: Unreachable in 0.066790s, miss 2027.493704cm, z=463.399998
+11:53:57.474 [R3-NPC] leg east balcony N: Unreachable in 0.066801s, miss 2480.335154cm, z=463.399998
+11:53:57.541 [R3-NPC] leg east balcony S: Unreachable in 0.066791s, miss 4141.537184cm, z=463.399998
+11:53:57.608 [R3-NPC] leg west balcony S: Unreachable in 0.066791s, miss 4180.837695cm, z=463.399998
+11:53:57.675 [R3-NPC] leg back to stair top: Unreachable in 0.066791s, miss 1879.033445cm, z=463.399998
+11:53:57.741 [R3-NPC] leg back to ground: Unreachable in 0.066797s, miss 2001.821414cm, z=463.399998
+11:53:57.807 [R3-NPC] leg storage: Unreachable in 0.066799s, miss 1101.807184cm, z=463.399998
+11:53:57.873 [R3-NPC] leg east corridor: Unreachable in 0.066757s, miss 4079.187658cm, z=463.399998
+11:53:57.874 [R3-NPC] DONE reached 2/14
+11:55:57.475 [R3-NPC] spawning proof NPC
+11:55:57.650 [R3-NPC] spawned
+11:56:13.413 [R3-NPC] leg near 3m S: Reached in 0.734700s, miss 124.407987cm, z=463.399998
+11:56:14.817 [R3-NPC] leg near 3m N: Reached in 1.402594s, miss 120.344647cm, z=463.399998
+11:56:14.884 [R3-NPC] leg reception: Unreachable in 0.066787s, miss 1545.608731cm, z=463.399998
+11:56:14.950 [R3-NPC] leg stair foot: Unreachable in 0.066789s, miss 1996.659729cm, z=463.399998
+11:56:15.017 [R3-NPC] leg landing: Unreachable in 0.066791s, miss 1844.267171cm, z=463.399998
+11:56:15.083 [R3-NPC] leg upper landing: Unreachable in 0.066785s, miss 1873.882121cm, z=463.399998
+11:56:15.150 [R3-NPC] leg north balcony: Unreachable in 0.066789s, miss 2022.190224cm, z=463.399998
+11:56:15.216 [R3-NPC] leg east balcony N: Unreachable in 0.066791s, miss 2483.307535cm, z=463.399998
+11:56:15.283 [R3-NPC] leg east balcony S: Unreachable in 0.066789s, miss 4141.189996cm, z=463.399998
+11:56:15.350 [R3-NPC] leg west balcony S: Unreachable in 0.066790s, miss 4175.574167cm, z=463.399998
+11:56:15.417 [R3-NPC] leg back to stair top: Unreachable in 0.066787s, miss 1873.882121cm, z=463.399998
+11:56:15.483 [R3-NPC] leg back to ground: Unreachable in 0.066789s, miss 1996.659729cm, z=463.399998
+11:56:15.550 [R3-NPC] leg storage: Unreachable in 0.066788s, miss 1104.017411cm, z=463.399998
+11:56:15.617 [R3-NPC] leg east corridor: Unreachable in 0.066788s, miss 4080.527743cm, z=463.399998
+11:56:15.617 [R3-NPC] DONE reached 2/14
+11:59:00.856 [R3-NPC] spawning proof NPC
+11:59:01.037 [R3-NPC] spawned
+11:59:17.134 [R3-NPC] near leg in U-SERVICE: Reached
+11:59:19.407 [R3-NPC] near leg in U-SERVICE: Reached
+11:59:19.407 [R3-NPC] doors open, NPC moved to stair foot
+11:59:29.456 [R3-NPC] leg stair foot: Reached in 0.033398s, miss 77.455079cm, z=463.149998
+11:59:31.628 [R3-NPC] leg landing: Reached in 2.170684s, miss 144.931352cm, z=463.149998
+11:59:31.695 [R3-NPC] leg upper landing: Unreachable in 0.066794s, miss 564.456498cm, z=463.149998
+11:59:31.762 [R3-NPC] leg north balcony: Unreachable in 0.066795s, miss 750.819104cm, z=463.149998
+11:59:31.827 [R3-NPC] leg east balcony N: Unreachable in 0.066813s, miss 4268.454736cm, z=463.149998
+11:59:31.894 [R3-NPC] leg east balcony S: Unreachable in 0.066792s, miss 5346.932626cm, z=463.149998
+11:59:31.961 [R3-NPC] leg west balcony S: Unreachable in 0.066797s, miss 3346.661909cm, z=463.149998
+11:59:32.028 [R3-NPC] leg back to stair top: Unreachable in 0.066794s, miss 564.456498cm, z=463.149998
+11:59:33.965 [R3-NPC] leg back to ground: Reached in 1.936986s, miss 129.047248cm, z=463.149998
+11:59:35.835 [R3-NPC] leg reception: Reached in 1.870192s, miss 118.970905cm, z=463.149998
+11:59:35.902 [R3-NPC] leg storage: Unreachable in 0.066790s, miss 2547.226814cm, z=463.149998
+11:59:53.501 [R3-NPC] leg east corridor: Reached in 17.599219s, miss 120.481510cm, z=463.149999
+11:59:53.501 [R3-NPC] DONE reached 5/12
+12:03:16.698 [R3-NPC] leg stair foot: Reached in 0.033397s, miss 77.335361cm, z=463.150000
+12:03:18.902 [R3-NPC] leg landing: Reached in 2.204021s, miss 141.386667cm, z=463.150000
+12:03:18.969 [R3-NPC] leg upper landing: Unreachable in 0.066793s, miss 559.519817cm, z=463.150000
+12:03:19.036 [R3-NPC] leg north balcony: Unreachable in 0.066792s, miss 745.328365cm, z=463.150000
+12:03:19.103 [R3-NPC] leg east balcony N: Unreachable in 0.066794s, miss 4267.777274cm, z=463.150000
+12:03:19.170 [R3-NPC] leg east balcony S: Unreachable in 0.066795s, miss 5343.492638cm, z=463.150000
+12:03:19.236 [R3-NPC] leg west balcony S: Unreachable in 0.066791s, miss 3340.750161cm, z=463.150000
+12:03:19.303 [R3-NPC] leg back to stair top: Unreachable in 0.066790s, miss 559.519817cm, z=463.150000
+12:03:21.240 [R3-NPC] leg back to ground: Reached in 1.936887s, miss 129.663251cm, z=463.150000
+12:03:23.110 [R3-NPC] leg reception: Reached in 1.870170s, miss 119.019889cm, z=463.150000
+12:03:23.177 [R3-NPC] leg storage: Unreachable in 0.066791s, miss 2546.631014cm, z=463.150000
+12:03:40.776 [R3-NPC] leg east corridor: Reached in 17.599395s, miss 136.079680cm, z=463.149996
+12:03:40.776 [R3-NPC] DONE reached 5/12
