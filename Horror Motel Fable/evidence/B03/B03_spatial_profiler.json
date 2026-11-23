@@ -1,0 +1,91 @@
+{
+ "date": "2026-11-23",
+ "build": "UEFN 43.10",
+ "context": "play-in-client, 1 client, during self-test run 14 (THE TRUTH)",
+ "rows": [
+  {
+   "source": "kvsp7n",
+   "metric": "Durata frame",
+   "unit": "µs",
+   "median": 33330,
+   "min": 29486,
+   "max": 47542,
+   "mean": 33342,
+   "samples": 3501,
+   "over_budget": 3501,
+   "budget": 16667
+  },
+  {
+   "source": "kvsp7n",
+   "metric": "Tempo GPU",
+   "unit": "µs",
+   "median": 3882,
+   "min": 2514,
+   "max": 5517,
+   "mean": 3876,
+   "samples": 3501,
+   "over_budget": 0,
+   "budget": 15000
+  },
+  {
+   "source": "kvsp7n",
+   "metric": "Utilizzo memoria",
+   "unit": "B",
+   "median": 2967814144,
+   "min": 2956656640,
+   "max": 3003392000,
+   "mean": 2979559424,
+   "samples": 3501,
+   "over_budget": 0,
+   "budget": 7680000000
+  },
+  {
+   "source": "Server",
+   "metric": "Conteggio attori",
+   "unit": "",
+   "median": 1511,
+   "min": 824,
+   "max": 1511,
+   "mean": 1500,
+   "samples": 3475,
+   "over_budget": 0,
+   "budget": 10000
+  },
+  {
+   "source": "Server",
+   "metric": "Durata frame",
+   "unit": "µs",
+   "median": 33395,
+   "min": 33344,
+   "max": 251409,
+   "mean": 33606,
+   "samples": 3475,
+   "over_budget": 3475,
+   "budget": 16667
+  },
+  {
+   "source": "Server",
+   "metric": "Utilizzo memoria",
+   "unit": "B",
+   "median": 6242492416,
+   "min": 6193430528,
+   "max": 6247161856,
+   "mean": 6232235008,
+   "samples": 3475,
+   "over_budget": 0,
+   "budget": 7680000000
+  },
+  {
+   "source": "Server",
+   "metric": "Conteggio UObject",
+   "unit": "",
+   "median": 1718957,
+   "min": 1707781,
+   "max": 1719986,
+   "mean": 1718424,
+   "samples": 3475,
+   "over_budget": 0,
+   "budget": 1800000
+  }
+ ]
+}

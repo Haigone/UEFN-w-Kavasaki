@@ -65,7 +65,7 @@ The manager has a QA-only `SelfTest` switch. With it on, the first connected pla
 | 1 | THE TRUTH | 20/22 steps as expected. **FAIL T06**: PZ-02 could not be solved after a wrong attempt that ended on the first photograph (reset bug). Defect R3-DEF-001, fixed. |
 | 2 | THE TRUTH | 22/22 as expected; `ENDING COMMITTED: THE TRUTH` |
 | 3 | ESCAPE | all steps as expected; `ENDING COMMITTED: ESCAPE` |
-| 4 | THE NEW GUEST | decline with LEAVE THE KEY keeps ending=0, unanimous ACCEPT commits ending=3 |
+| 4 | THE NEW GUEST | decline with LEAVE THE KEY keeps ending=0, unanimous ACCEPT commits ending=3 — **CORRECTION 2026-11-23: the log shows T20a ending=3, so the decline step did not pass; see R3-DEF-001 in [R3_BATCH_03_EXECUTION_REPORT.md](R3_BATCH_03_EXECUTION_REPORT.md)** |
 | 5 | THE TRUTH (after furnishing + material fix) | all steps as expected; `ENDING COMMITTED: THE TRUTH`; 0 Verse errors |
 | 6 | THE TRUTH + flashlight F01–F08 | light on drains 1 %/s of 180 s, off keeps charge, battery restores 100 %, same battery refused, second and third batteries work, empty light cannot be switched on; full path and ending still pass; 0 Verse errors |
 | 7 | THE TRUTH + flashlight + lighting L01–L03 | escape red on at FinaleReady, ROOM 13 red on while inside and off after leaving; flashlight, full path and ending still pass; 0 Verse errors |

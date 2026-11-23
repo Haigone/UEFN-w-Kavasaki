@@ -251,3 +251,5 @@ Ordered by dependency and priority; details in [R3_BATCH_02_EXECUTION_REPORT.md]
 6. ART-B03-01 (P1) THE GUEST final character ([GUEST_PRODUCTION_PACKAGE_R3.md](GUEST_PRODUCTION_PACKAGE_R3.md)).
 7. AUD-B03-01 (P2) owner-sourced phone ring, voice lines, desk bell, door and fuse foley.
 8. LD-B03-01 (P2) visual polish pass after human QA.
+
+Status after batch 03 part 1 (2026-11-23): item 3 QA-B03-03 COMPLETED (found and fixed R3-DEF-001); item 4 PERF-B03-01 PARTIAL (server tick explained, baseline missing); items 1–2 NOT RUN (need people); items 5–8 unchanged. See [R3_BATCH_03_EXECUTION_REPORT.md](R3_BATCH_03_EXECUTION_REPORT.md).

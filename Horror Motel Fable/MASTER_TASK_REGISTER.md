@@ -293,3 +293,15 @@ Status vocabulary for these rows: COMPLETED / PARTIAL / BLOCKED / NOT RUN. Evide
 | B02-13 | Asset and rights registration | COMPLETED | B02-02..09 | EPIC_FIRST_PARTY_ASSET_REGISTER_R3.csv; 45 R1 rows SUBSTITUTED | validator 0 errors | — | 54 R1 rows unsourced | ART/AUD-B03 |
 | QA-B03-01 | Human solo play-through and legibility | NOT RUN | B02 | — | — | — | needs a human player | — |
 | QA-B03-02 | 2P/4P, disconnect/rejoin, join in progress | NOT RUN | B02 | — | — | — | needs extra clients | — |
+
+## R3 batch 03 execution (part 1) — 2026-11-23
+
+Status vocabulary: COMPLETED / PARTIAL / BLOCKED / NOT RUN. Detail: [R3_BATCH_03_EXECUTION_REPORT.md](R3_BATCH_03_EXECUTION_REPORT.md).
+
+| ID | Description | Status | Dependencies | Files / actors | Evidence | Tests | Blocks | Next |
+|---|---|---|---|---|---|---|---|---|
+| QA-B03-03 | Re-run scripted ESCAPE and NEW GUEST after batch 02 hooks | COMPLETED | B02-11 | uefn_source/verse/motel_game_manager.verse | evidence/B03/B03_run11…15 | runs 11–15 | — | QA-B03-01 |
+| DEF-B03-01 | Fix R3-DEF-001: NEW GUEST committed on first press, decline untestable | COMPLETED | QA-B03-03 | `CastVote`, `ClearVotes`, `motel_player.InviteSeen`, self-test T20a–d (R3-DEC-025) | evidence/B03/B03_run12_NEWGUEST_T20a_FAIL.log → B03_run15_NEWGUEST_final.log | runs 12 (FAIL), 13, 15 (PASS), 14 regression | — | human check of the two-step invitation (QA-B03-01) |
+| PERF-B03-01 | Server frame time and UObject count | PARTIAL | B02-12 | — | evidence/B03/B03_spatial_profiler.json; report §4 | Spatial Profiler, server source | empty-island baseline needs a second project | baseline run |
+| QA-B03-01 | Human solo play-through and legibility | NOT RUN | B02 | — | — | — | needs a human player | — |
+| QA-B03-02 | 2P/4P, disconnect/rejoin, join in progress | NOT RUN | B02 | — | — | — | needs extra clients | — |

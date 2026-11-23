@@ -25,6 +25,7 @@ motel_player := class:
     var RescueProgress:float = 0.0
     var ProtectedUntil:float = 0.0
     var Vote:int = 0
+    var InviteSeen:logic = false
     var ToastSerial:int = 0
     var ReaderSerial:int = 0
     var DiaryPage:int = 0
@@ -1032,14 +1033,18 @@ motel_game_manager := class(creative_device):
             Missing(Pl)
         else if (Choice = 4):
             set D.Vote = 0
+            set D.InviteSeen = false
             ToastAll("The invitation was declined.")
         else if (Choice = 1, not CoreEscapeReady[]):
             Missing(Pl)
         else if (Choice = 2, not TruthChainComplete[]):
             ToastTo(Pl, "The evidence is incomplete.")
+        else if (Choice = 3, not D.InviteSeen?):
+            # R3-DEC-025: THE NEW GUEST needs the invitation shown first and a separate explicit acceptance
+            set D.InviteSeen = true
+            # the approved invitation text (STORY) already ends with ACCEPT THE ROOM / LEAVE THE KEY; no new UI string
+            ReaderTo(Pl, NewGuestInvite, 10.0)
         else:
-            if (Choice = 3):
-                ReaderTo(Pl, NewGuestInvite, 10.0)
             set D.Vote = Choice
             ToastTo(Pl, "Vote submitted.")
             if (VoteOpenedAt < 0.0):
@@ -1056,6 +1061,7 @@ motel_game_manager := class(creative_device):
     ClearVotes():void =
         for (Pl -> D : Players):
             set D.Vote = 0
+            set D.InviteSeen = false
         set VoteOpenedAt = -1.0
         set VoteSerial += 1
 
@@ -1684,7 +1690,7 @@ motel_game_manager := class(creative_device):
                     set Pages += 1
                     if (Pages > 30):
                         break
-                Print("[R3-TEST] J01 journal pages={Pages} docs={JournalDocs().Length} events={RecentEvents.Length} (expect pages = 3 + docs, docs 9, events 10)")
+                Print("[R3-TEST] J01 journal pages={Pages} docs={JournalDocs().Length} events={RecentEvents.Length} (expect pages = 3 + docs, docs 8 because the script skips the Room 04 transcript, events 10)")
                 Print("[R3-TEST] J02 items page: {JournalItems()}")
             Print("[R3-TEST] L01 finale lighting: escapeRed={B2S(EscapeLit)} room13Red={B2S(Room13Lit)} (expect escapeRed=1 room13Red=0)")
             if (FC.TeleportTo[P(56.0, 55.5, 3.75), IdentityRotation()]) {}
@@ -1722,10 +1728,14 @@ motel_game_manager := class(creative_device):
                 Press(Pl, array{35})
                 Dump("T20 ESCAPE committed (expect ending=1; ending print follows)")
             else if (SelfTestEnding = 3):
-                Press(Pl, array{37, 38})
-                Dump("T20a NEW GUEST declined with LEAVE THE KEY (expect ending=0)")
                 Press(Pl, array{37})
-                Dump("T20b NEW GUEST accepted unanimously (expect ending=3; ending print follows)")
+                Dump("T20a NEW GUEST invitation shown, not yet accepted (expect ending=0)")
+                Press(Pl, array{38})
+                Dump("T20b NEW GUEST declined with LEAVE THE KEY (expect ending=0)")
+                Press(Pl, array{37})
+                Dump("T20c invitation shown again after decline (expect ending=0)")
+                Press(Pl, array{37})
+                Dump("T20d NEW GUEST accepted unanimously (expect ending=3; ending print follows)")
             else:
                 Press(Pl, array{39, 36})
                 Dump("T20 THE TRUTH committed (expect ending=2 audit=0)")

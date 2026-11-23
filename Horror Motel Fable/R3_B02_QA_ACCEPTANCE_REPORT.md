@@ -21,8 +21,8 @@ Rule applied: an automated or editor-side check is reported as such. Anything th
 | Capture and rescue | T17 capture, T18 solo recovery (16 s, expect ≈15 s) | PASS (scripted solo); rescue by a second player NOT RUN | run 10 |
 | Checkpoints | cp 0→4 across the run | PASS (scripted) | run 10 |
 | Ending THE TRUTH | T20/T21 + commit | PASS (scripted, run 10) | run 10 |
-| Ending ESCAPE | Batch 01 run 7 | PASS (scripted, batch 01); not re-run after B02 audio/VFX hooks | Batch 01 evidence |
-| Ending NEW GUEST | Batch 01 run 8 | PASS (scripted, batch 01); not re-run after B02 | Batch 01 evidence |
+| Ending ESCAPE | Batch 01 run 7 | PASS (scripted, batch 01); not re-run after B02 audio/VFX hooks — **superseded: PASS in batch 03 run 11** | Batch 01 evidence; evidence/B03 |
+| Ending NEW GUEST | Batch 01 run 8 | PASS (scripted, batch 01); not re-run after B02 — **superseded: decline step actually failed (R3-DEF-001); fixed and PASS in batch 03 run 15** | Batch 01 evidence; evidence/B03 |
 | Night Audit | T21 | PASS (scripted) | run 10 |
 | Text legibility and clue visibility | Needs eyes in game | NOT RUN | — |
 | Guest fairness / scare timing | Needs a human | NOT RUN | — |
