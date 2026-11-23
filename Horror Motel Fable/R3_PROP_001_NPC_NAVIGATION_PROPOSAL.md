@@ -163,3 +163,43 @@ A fully navigating Guest on both floors is **not** possible with the approved R2
 ### 7.6 Incident during Phase 1
 
 While trying to bring the editor window to the front, `open_application` started a **second** UEFN instance. While closing it, I clicked the MotelHorrorFable tile by mistake (the window had moved), cancelled that load, and then closed with its X a window that turned out to be the **original** editor (`QUIT_EDITOR`, clean exit, nothing unsaved: everything had been saved just before). The second instance exited by itself. UEFN was restarted on MotelHorrorFable, and the level was verified identical (655 actors, same tag counts, flags). One leftover nav actor file from §2 test 3 (`UEFNNavMesh_Medium`, which was not loaded in the level) was deleted by the next save.
+
+## 8. Owner direction and decision R3-DEC-026 (2026-11-23)
+
+Owner direction: "scegli tu la migliore per ottenere il gameplay più bello possibile" (choose the option that gives the best gameplay). Option 2 (R2.4 wider stair) was not taken: it changes approved R2.3 structure, and runs 17–21 show that a wider stair alone would not be enough (see below). Option 1 (hybrid Guest) was built and tested in this project; option 3 (authored-waypoint Guest) was then kept on evidence.
+
+### 8.1 What was built
+
+`motel_game_manager.verse`, R3-DEC-026, behind `@editable GuestNavHybrid` (default **false**):
+- `GuestSpawner` spawns one NPC 20 s after the match starts. The NPC is hidden (`fort_character.Hide()`) and invulnerable (`SetVulnerability(false)`).
+- The visible `GuestProp` follows the NPC every 0.15 s (`MoveTo`). Only the hidden NPC is ever teleported, which keeps the rule that a visible Guest is never teleported.
+- Final version (v4): patrol stays on the authored route. A chase on the ground floor syncs the NPC to the Guest and re-targets the player once a second with `NavigateTo`. Two failed or no-progress steps hand the chase back to the authored route for 6 s.
+- Self-test additions (`SelfTestGuestNav`, QA only): N01 counters, N02 patrol soak with the tester hidden, and N03 navigated chase from 6–11 m.
+
+### 8.2 Runs 17–21 (UEFN nav override + 100 × 100 × 16 m bounds added for the runs; [evidence/B03/B03_run17-21_hybrid_guest_evaluation.log](evidence/B03/B03_run17-21_hybrid_guest_evaluation.log))
+
+| Run | Version | Observation |
+|---|---|---|
+| 17 | v1: navigation on both floors, `NavigateTo` re-issued every 0.6 s | THE TRUTH PASS; navigation never progressed (3 syncs, 3 fallbacks) |
+| 18 | v1 + soak | **Deadlock**: Guest stood still for 90+ s at the stair-top landing (node 44, off the navmesh); fixed by counting "no progress" as stuck |
+| 19 | v2 | Upper balconies: every attempt moved one cell (≈38 cm) and stopped, 14 fallbacks in 105 s; west ground corridor the same. THE TRUTH PASS |
+| 20 | v3: ground floor only, patrol legs run to the node | Navigation `Blocked`; the Guest crawled about 6 m in 15 s, visibly worse than the route |
+| 21 | v4: route patrol + navigated ground-floor chase | THE TRUTH PASS; patrol smooth; N03 chase: 12 navigated steps, the NPC milled around for about 12 s at a corridor corner, then the route chase captured after 40 s |
+
+Agent check: the UEFN override supports only agent 15 `UEFNMedium` (radius 42 cm, height 150 cm). The smaller agents in `AthenaNavSystem` (`Husk` 34 cm, `JSmall` 16 cm) belong to the Fortnite nav-data classes that UEFN validation refuses (section 7, test 3).
+
+0 Verse runtime errors in runs 17–21.
+
+### 8.3 Decision R3-DEC-026
+
+**THE GUEST ships on the authored-waypoint route (option 3); the hybrid stays in the code, switched off.** Reason: in R2.3 the navmesh for the only allowed agent is fragmented. The 1.2 m stair flights, the upper balconies and the doorways (including U-SERVICE and storage) are too narrow, so a navigated Guest pauses, crawls or mills around. That breaks the threat. The authored route gives a continuous patrol on both floors with visible stair climbs. Widening only the stair (R2.4) would not fix the balconies or doorways, so it is not proposed.
+
+Known limit kept: the route chase moves straight toward a player within 4 m and can pass through thin walls. This needs a human fairness check (QA-B03-01).
+
+### 8.4 State after the evaluation
+
+- Nav override, bounds and generated `UEFNNavMesh_Medium` removed; world settings still `NullNavSysConfig`; 655 level actors.
+- `GuestNavHybrid` = false, `SelfTestGuestNav` = false, `NpcNavProof` = false, `SelfTest` = false, `SelfTestEnding` = 2; level saved.
+- Run 22 (exact committed source, hybrid off): THE TRUTH PASS (T00–T21, `ENDING COMMITTED: THE TRUTH`), 0 runtime errors ([evidence/B03/B03_run22_TRUTH_final_waypoint_guest.log](evidence/B03/B03_run22_TRUTH_final_waypoint_guest.log)). Verse build: 0 errors.
+- The hybrid code path is tested only in the runs above (v4 in run 21). Enable it only together with the nav actors, and re-test.
+- To reach the session state I used two desktop screenshots (no clicks), because `StartSession`/`PushChanges` timed out over MCP. Everything else ran through the UEFN MCP.

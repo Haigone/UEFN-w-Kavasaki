@@ -110,3 +110,7 @@ Tested in `MotelHorrorFable` (UEFN 43.10): NPC Spawner spawns and the NPC is con
 ## Project test result — UEFN navigation classes (R3 PROP-001 phase 1, 2026-11-23)
 
 `UEFNNavSystemConfigOverride` + `UEFNNavMeshBoundsVolume` in `MotelHorrorFable` (UEFN 43.10): **validation PASS**; generates `UEFNNavMesh_Medium` (agent radius 42 cm, height 150 cm, step 64 cm, slope 44.5°, dynamic runtime generation). NPC Spawner + `NavigateTo`: ground-floor legs Reached (up to a 40 m route), upper-floor navmesh present, **STAIR-01 not navigable** (1.2 m flights too narrow after agent erosion; Nav Modifier device has no resolution option). Status: **PROJECT TEST PARTIAL.** Level returned to `NullNavSysConfig` afterwards. See R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md §7.
+
+## Project test result — hybrid Guest (R3-DEC-026, 2026-11-23)
+
+Hidden, invulnerable NPC (`fort_character.Hide()`, `SetVulnerability(false)`) driving a visible `creative_prop` through `navigatable.NavigateTo`: works technically (runs 17–21). In R2.3 the `UEFNMedium` navmesh is fragmented. Re-issuing `NavigateTo` faster than about 1 s keeps the NPC from starting. Upper balconies and doorways are not navigable. The only override agent is `UEFNMedium`; smaller agents need refused Fortnite nav data. Status: **PROJECT TEST PASS (mechanism) / REJECTED for gameplay**; waypoint Guest kept.

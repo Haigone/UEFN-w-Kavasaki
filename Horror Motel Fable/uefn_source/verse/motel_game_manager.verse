@@ -179,6 +179,13 @@ motel_game_manager := class(creative_device):
     @editable GuestSpawner:npc_spawner_device = npc_spawner_device{}
     # QA only (GATE D): spawn one NPC and walk it across the R2.3 route including both stair flights.
     @editable NpcNavProof:logic = false
+    # R3-DEC-026: experimental hybrid Guest, OFF in release. When true, THE GUEST still patrols the authored route, and
+    # a ground-floor chase is driven by an invisible, invulnerable NPC from GuestSpawner that the visible prop follows.
+    # Needs the UEFN nav override + bounds actors in the level (removed). Rejected for R2.3: runs 17-21 showed a
+    # fragmented navmesh (1.2 m stair, balconies, doorways too narrow for the 42 cm UEFNMedium agent).
+    @editable GuestNavHybrid:logic = false
+    # QA only: adds the hybrid Guest patrol soak (N02) and navigated chase (N03) to the self-test.
+    @editable SelfTestGuestNav:logic = false
     @editable FlashlightGranter:item_granter_device = item_granter_device{}
     @editable FlashlightRemover:item_remover_device = item_remover_device{}
     @editable FlashlightInput:input_trigger_device = input_trigger_device{}
@@ -272,6 +279,15 @@ motel_game_manager := class(creative_device):
     var GuestDir:int = 1
     var GuestRecoverUntil:float = 0.0
     var GuestPauseUntil:float = 0.0
+    # hybrid navigation state (R3-DEC-026)
+    var GuestFC:?fort_character = false
+    var GuestNavOn:logic = false
+    var GuestNavStuck:int = 0
+    var GuestNavRetryAt:float = 0.0
+    var GuestYaw:float = 0.0
+    var GuestNavFallbacks:int = 0
+    var GuestNavSyncs:int = 0
+    var GuestNavChaseSteps:int = 0
 
     # Design metres (X east, Y north, Z up) -> engine centimetres. R3-DEC-001.
     P(X:float, Y:float, Z:float)<transacts>:vector3 =
@@ -392,6 +408,9 @@ motel_game_manager := class(creative_device):
         if (NpcNavProof?):
             GuestSpawner.SpawnedEvent.Subscribe(OnProofNpcSpawned)
             spawn{ NpcProofStart() }
+        else if (GuestNavHybrid?):
+            GuestSpawner.SpawnedEvent.Subscribe(OnGuestNpcSpawned)
+            spawn{ GuestNavStart() }
         spawn{ FlashlightLoop() }
         spawn{ TickLoop() }
         spawn{ GuestLoop() }
@@ -1225,10 +1244,12 @@ motel_game_manager := class(creative_device):
             Aud_GuestBreath.Play()
             if (Vfx_GuestAppear.TeleportTo[Start, IdentityRotation()]) {}
             Vfx_GuestAppear.Restart()
+            spawn{ GuestFollowLoop() }
             loop:
                 if (GameOver? or not GuestActive?):
                     break
                 GuestStep(Pts, N)
+            GuestNavOff()
 
     GuestStep(Pts:[]vector3, N:int)<suspends>:void =
         Dt := 0.3
@@ -1244,6 +1265,14 @@ motel_game_manager := class(creative_device):
                     set Best = Flat
                     set Target = option{L}
                     set TargetPlayer = option{Pl}
+        # navigated chase on the ground floor only: the 1.2 m stair flights and the upper balconies are too narrow for
+        # the UEFN agent, and patrol stays on the authored route (R3-DEC-026, runs 17-19)
+        if (TL := Target?, not GuestNavOn?, T >= GuestNavRetryAt, GuestFloor(GuestPos) = 0, GuestFloor(TL) = 0):
+            GuestNavSync()
+        if (GuestNavOn?, FC := GuestFC?, Nav := FC.GetNavigatable[]):
+            Handled := GuestNavStep(FC, Nav, Pts, N, Target, TargetPlayer, Best)
+            if (Handled?):
+                return
         var Speed:float = 260.0
         var Dest:vector3 = GuestPos
         if (TL := Target?, TP := TargetPlayer?):
@@ -1294,6 +1323,105 @@ motel_game_manager := class(creative_device):
         set GuestPos = NewPos
         if (Aud_GuestBreath.TeleportTo[NewPos + vector3{X := 0.0, Y := 0.0, Z := 180.0}, IdentityRotation()]) {}
         GuestProp.MoveTo(NewPos, MakeRotationFromYawPitchRollDegrees(Yaw + 90.0, 0.0, 0.0), Dt)
+
+    # ---- hybrid navigation (R3-DEC-026). The visible prop is never teleported: only the hidden navigator is. ----
+    GuestFloor(V:vector3)<transacts>:int =
+        if (V.Z < 486.0) then 0 else if (V.Z > 686.0) then 1 else -1
+
+    # NPC capsule centre above the floor, measured in R3-PROP-001 phase 1 (z 463.15 on the 386 floor)
+    GuestNavZ:float = 77.15
+
+    GuestNavStart()<suspends>:void =
+        # the dynamic UEFN navmesh needs time to build on the server; the Guest uses the route until then
+        Sleep(20.0)
+        GuestSpawner.Enable()
+        GuestSpawner.Spawn()
+
+    OnGuestNpcSpawned(Npc:agent):void =
+        if (FC := Npc.GetFortCharacter[]):
+            FC.Hide()
+            FC.SetVulnerability(false)
+            set GuestFC = option{FC}
+            FC.EliminatedEvent().Subscribe(OnGuestNpcEliminated)
+            Print("[R3-GUEST] navigator ready (hidden, invulnerable)")
+
+    OnGuestNpcEliminated(R:elimination_result):void =
+        set GuestFC = false
+        set GuestNavOn = false
+        Print("[R3-GUEST] navigator lost; route only")
+
+    GuestNavSync():void =
+        if (FC := GuestFC?, FC.TeleportTo[GuestPos + vector3{X := 0.0, Y := 0.0, Z := GuestNavZ + 10.0}, IdentityRotation()]):
+            set GuestNavOn = true
+            set GuestNavStuck = 0
+            set GuestNavSyncs += 1
+            Print("[R3-GUEST] navigated chase from ({GuestPos.X},{GuestPos.Y},{GuestPos.Z})")
+
+    GuestNavOff():void =
+        if (FC := GuestFC?, Nav := FC.GetNavigatable[]):
+            Nav.StopNavigation()
+        set GuestNavOn = false
+
+    # moves the visible prop onto the hidden navigator while navigation drives the Guest
+    GuestFollowLoop()<suspends>:void =
+        Dt := 0.15
+        loop:
+            if (GameOver? or not GuestActive?):
+                break
+            if (GuestNavOn?, FC := GuestFC?):
+                L := FC.GetTransform().Translation
+                NewPos := vector3{X := L.X, Y := L.Y, Z := L.Z - GuestNavZ}
+                Delta := NewPos - GuestPos
+                if (vector3{X := Delta.X, Y := Delta.Y, Z := 0.0}.Length() > 2.0):
+                    set GuestYaw = RadiansToDegrees(ArcTan(Delta.Y, Delta.X))
+                set GuestPos = NewPos
+                if (Aud_GuestBreath.TeleportTo[NewPos + vector3{X := 0.0, Y := 0.0, Z := 180.0}, IdentityRotation()]) {}
+                GuestProp.MoveTo(NewPos, MakeRotationFromYawPitchRollDegrees(GuestYaw + 90.0, 0.0, 0.0), Dt)
+            else:
+                Sleep(Dt)
+
+    # one navigated chase step; true when handled, false to let the authored route take this step
+    GuestNavStep(FC:fort_character, Nav:navigatable, Pts:[]vector3, N:int, Target:?vector3, TargetPlayer:?player, Best:float)<suspends>:logic =
+        T := Now()
+        if (not Target?):
+            # no target any more: patrol resumes on the authored route from where the chase ended
+            GuestNavOff()
+            return false
+        TL := Target? or GuestPos
+        if (TP := TargetPlayer?, Best <= 140.0):
+            GuestNavOff()
+            Capture(TP)
+            set GuestRecoverUntil = T + 18.0
+            Sleep(2.5)
+            return true
+        set GuestNavChaseSteps += 1
+        Before := FC.GetTransform().Translation
+        # re-target the moving player once a second
+        R := race:
+            Nav.NavigateTo(MakeNavigationTarget(TL), ?MovementType := movement_type.Running, ?ReachRadius := 60.0)
+            block:
+                Sleep(1.0)
+                navigation_result.Interrupted
+        Moved := Distance(Before, FC.GetTransform().Translation)
+        if (R = navigation_result.Unreachable or R = navigation_result.Blocked or (Moved < 60.0 and R <> navigation_result.Reached)):
+            set GuestNavStuck += 1
+            if (R <> navigation_result.Interrupted):
+                Sleep(0.3)
+        else:
+            set GuestNavStuck = 0
+        if (GuestNavStuck >= 2):
+            # player off the navmesh (room, stair, doorway): the authored route chase takes over for a while
+            GuestNavOff()
+            set GuestNavRetryAt = T + 6.0
+            set GuestNavFallbacks += 1
+            var Why:string = "no progress"
+            if (R = navigation_result.Unreachable):
+                set Why = "Unreachable"
+            else if (R = navigation_result.Blocked):
+                set Why = "Blocked"
+            Print("[R3-GUEST] chase fallback ({Why}) at ({GuestPos.X},{GuestPos.Y},{GuestPos.Z}) target=({TL.X},{TL.Y},{TL.Z})")
+            return false
+        return true
 
     Capture(Pl:player):void =
         if (D := Players[Pl], FC := Pl.GetFortCharacter[]):
@@ -1718,6 +1846,7 @@ motel_game_manager := class(creative_device):
                 set Waited += 1.0
                 if (D := Players[Pl], D.Captured?):
                     Print("[R3-TEST] T17 captured after {Waited}s guest=({GuestPos.X},{GuestPos.Y},{GuestPos.Z})")
+                    Print("[R3-TEST] N01 hybrid Guest: navigator={if (GuestFC?) then 1 else 0} chases={GuestNavSyncs} chase steps={GuestNavChaseSteps} fallbacks={GuestNavFallbacks} (expect navigator=1)")
                     break
                 if (Waited > 150.0):
                     Print("[R3-TEST] T17 FAIL not captured in 150s guest=({GuestPos.X},{GuestPos.Y},{GuestPos.Z}) node={GuestNode}")
@@ -1732,6 +1861,49 @@ motel_game_manager := class(creative_device):
                 if (Waited > 40.0):
                     Print("[R3-TEST] T18 FAIL still captured")
                     break
+            if (SelfTestGuestNav?):
+                # N02: the tester is hidden, so THE GUEST only patrols; patrol on the route for 60-240 s, until THE GUEST is back on the ground floor
+                if (D := Players[Pl]):
+                    set D.Hidden = true
+                if (FC.TeleportTo[P(52.0, 57.0, 0.3), IdentityRotation()]) {}
+                var K:int = 0
+                loop:
+                    if (K >= 16 or (K >= 4 and GuestFloor(GuestPos) = 0)):
+                        break
+                    set K += 1
+                    Sleep(15.0)
+                    Print("[R3-TEST] N02 patrol {K * 15}s guest=({GuestPos.X},{GuestPos.Y},{GuestPos.Z}) floor={GuestFloor(GuestPos)} node={GuestNode} navOn={if (GuestNavOn?) then 1 else 0} chases={GuestNavSyncs} fallbacks={GuestNavFallbacks} (expect navOn=0: patrol stays on the route)")
+                if (D := Players[Pl]):
+                    set D.Hidden = false
+                # N03: stand 6-11 m from THE GUEST on its floor and wait for a navigated capture
+                var Spot:?vector3 = false
+                RoutePts := Path()
+                for (Pt : RoutePts, not Spot?, GuestFloor(Pt) = GuestFloor(GuestPos), GuestFloor(Pt) >= 0):
+                    Dd := Distance(vector3{X := Pt.X, Y := Pt.Y, Z := 0.0}, vector3{X := GuestPos.X, Y := GuestPos.Y, Z := 0.0})
+                    if (Dd > 600.0, Dd < 1100.0):
+                        set Spot = option{Pt}
+                if (S := Spot?, FC.TeleportTo[S + vector3{X := 0.0, Y := 0.0, Z := 30.0}, IdentityRotation()]):
+                    C0 := GuestNavChaseSteps
+                    var W:float = 0.0
+                    loop:
+                        Sleep(1.0)
+                        set W += 1.0
+                        if (D := Players[Pl], D.Captured?):
+                            Print("[R3-TEST] N03 navigated chase: captured after {W}s, chase nav steps={GuestNavChaseSteps - C0} fallbacks={GuestNavFallbacks} (expect capture, chase nav steps>0)")
+                            break
+                        if (W > 45.0):
+                            Print("[R3-TEST] N03 FAIL not captured in 45s guest=({GuestPos.X},{GuestPos.Y},{GuestPos.Z}) chase nav steps={GuestNavChaseSteps - C0}")
+                            break
+                    set W = 0.0
+                    loop:
+                        Sleep(1.0)
+                        set W += 1.0
+                        if (D := Players[Pl], not D.Captured?):
+                            break
+                        if (W > 40.0):
+                            break
+                else:
+                    Print("[R3-TEST] N03 SKIP no route spot 6-11 m from the Guest on its floor")
             if (FC.TeleportTo[P(52.0, 57.0, 0.3), IdentityRotation()]) {}
             Press(Pl, array{47, 1, 47})
             Dump("T19 hide toggle")

@@ -12,6 +12,7 @@ Previous batch: [R3_BATCH_02_EXECUTION_REPORT.md](R3_BATCH_02_EXECUTION_REPORT.m
 | PERF-B03-01 server frame time and UObject count | **PARTIAL** — strong evidence that the 33.4 ms server frame is a fixed 30 Hz tick, not load; island memory 16.8 MB of 300 MB. Empty-template baseline still NOT RUN |
 | QA-B03-01 human solo play-through | NOT RUN — needs a human player |
 | QA-B03-02 2P/4P, disconnect/rejoin | NOT RUN — needs more clients |
+| R3-DEC-026 THE GUEST navigation choice (owner: "choose the best gameplay") | **DECIDED** — hybrid Guest built and tested (runs 17–21); navmesh fragmented for the only allowed agent, so THE GUEST stays on the authored route; hybrid kept off behind `GuestNavHybrid`; run 22 THE TRUTH PASS. See [R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md](R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md) §8 |
 | R3-PROP-001 Phase 1 (owner-approved, run in this project) | **PARTIAL** — UEFN nav override + bounds pass validation; NPC navigates the ground floor (5/12 legs incl. a 40 m walk); the 1.2 m R2.3 stair flights are too narrow for the UEFN agent, so floor-to-floor FAIL; level restored to the waypoint baseline, run 16 regression PASS. See [R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md](R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md) §7 |
 | R3-PROP-001 NPC navigation proposal | **COMPLETED (proposal)** — new test: the engine nav config is also refused by validation (18 disallowed references); installed templates checked; two-phase plan awaiting owner decision. See [R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md](R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md) |
 | ART-B03-01, AUD-B03-01, LD-B03-01 | Not started; unchanged blockers (section 6) |
@@ -69,6 +70,7 @@ Still NOT RUN: an empty UEFN template island on the same machine for the server 
 
 | ID | Decision | Rationale |
 |---|---|---|
+| R3-DEC-026 | THE GUEST ships on the authored-waypoint route; the hybrid NPC-driven chase stays in code with `GuestNavHybrid=false` | Runs 17–21: with the only UEFN-allowed agent (42 cm radius) the R2.3 navmesh is fragmented (stair, balconies, doorways); navigated movement paused, crawled or deadlocked, while the route is continuous on both floors. No geometry change |
 | R3-DEC-025 | THE NEW GUEST uses two steps per player: the first ACCEPT press shows the invitation, the second accepts; LEAVE THE KEY resets both | ENDING_DESIGN_SPEC / ENDING_IMPLEMENTATION_SPEC require the invitation to be presented before an explicit affirmative confirmation, and a decline must not commit. Uses only the approved invitation text; no new strings, no story change |
 
 ## 6. Blockers (unchanged unless noted)
@@ -80,7 +82,7 @@ Still NOT RUN: an empty UEFN template island on the same machine for the server 
 | R3-BLK-004 2P/4P, disconnect/rejoin | NOT RUN — one client only |
 | R3-BLK-005 Human walk-through, legibility, fairness | NOT RUN |
 | R3-BLK-008 Performance | PARTIAL — server tick explained (section 4), baseline missing |
-| R3-BLK-010 NPC navigation | BLOCKED — every in-project route refused by validation (batch 01 test 2, batch 03 test 3); owner decision PROP-001-D1 pending ([R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md](R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md)) |
+| R3-BLK-010 NPC navigation | CLOSED by decision R3-DEC-026 — supported UEFN navigation works but is fragmented in R2.3; authored-waypoint Guest kept ([R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md](R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md) §8) |
 
 ## 7. Next dependency-ready tasks
 

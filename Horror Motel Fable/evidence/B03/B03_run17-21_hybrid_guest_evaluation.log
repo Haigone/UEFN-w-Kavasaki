@@ -1,0 +1,397 @@
+# Verse output, UEFN play-in-client session, MotelHorrorFable, 2026-11-23 (timestamps UTC).
+# R3-DEC-026 hybrid Guest evaluation. Level: UEFNNavSystemConfigOverride + UEFNNavMeshBoundsVolume (100 x 100 x 16 m)
+# added for these runs and removed afterwards. Source: SessionToolset.GetVerseOutput. 0 Error-severity entries.
+
+## run 17 - hybrid v1 (nav on every floor, 0.6 s re-issue), THE TRUTH self-test
+14:23:45.698 Normal [R3] OnBegin buttons=63 doors=5 lights=30
+14:23:48.677 Normal [R3-TEST] T00 start obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:23:52.083 Normal [R3-TEST] T01 negative-prereq (expect all 0) obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:23:54.087 Normal [R3-TEST] T02 reception entered (expect rec=1 obj=2) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:23:57.292 Normal [R3-TEST] F01 light on after 3s: on=1 charge=177.000000 (expect on=1 charge 176-177)
+14:23:59.297 Normal [R3-TEST] F02 light off: on=0 charge=177.000000 (expect on=0, charge unchanged)
+14:23:59.297 Normal [R3-TEST] F03 battery: charge=180.000000 (expect 180)
+14:23:59.297 Normal [R3-TEST] F04 same battery again: charge=10.000000 (expect 10, already taken)
+14:23:59.297 Normal [R3-TEST] F05 second battery: charge=180.000000 (expect 180)
+14:24:02.502 Normal [R3-TEST] F06 run empty: on=0 charge=0.000000 (expect on=0 charge=0)
+14:24:02.502 Normal [R3-TEST] F07 key while empty: on=0 (expect 0)
+14:24:02.502 Normal [R3-TEST] F08 third battery: charge=180.000000 (expect 180)
+14:24:03.504 Normal [R3-TEST] T03 wrong code (expect reg=0) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:05.508 Normal [R3-TEST] T04 PZ-01 02-13-86 + office key (expect reg=1 okey=1 cp=1 obj=3) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:05.856 Normal [R3-GUEST] navigator ready (hidden, invulnerable)
+14:24:06.328 Normal [R3-TEST] T05 PZ-02 wrong order (expect up=0) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=1 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:07.129 Normal [R3-TEST] T06 PZ-02 solved (expect up=1 obj=4) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:07.530 Normal [R3-TEST] T07 fuse without cover (expect sA=0) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:08.131 Normal [R3-TEST] T08 wrong socket B with only fuse A (expect sB=0 cov=1) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=1 cov=1 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:09.533 Normal [R3-TEST] T09 PZ-03 power (expect pwr=1 cp=2 obj=5) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:10.535 Normal [R3-TEST] T10 truth evidence (expect truth=3) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:10.936 Normal [R3-TEST] T11 panel + room 13 (expect panel=1 r13=1 obj=6) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:11.336 Normal [R3-TEST] T12 PZ-04 wrong order (expect pz4=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:12.337 Normal [R3-TEST] T13 PZ-04 solved, key before reveal (expect pz4=1 reveal=0 skey=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:24.159 Normal [R3-TEST] T14 reveal + service route (expect reveal=1 skey=1 sdoor=1 gate=1 cp=4 obj=8) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:24.360 Normal [R3-TEST] T15 ESCAPE vote without vehicle (expect ending=0) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:24:24.768 Normal [R3-TEST] T16 car keys + ignition (expect ckeys=1 ign=1) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=0 audit=0 over=0
+14:24:24.768 Normal [R3-TEST] J01 journal pages=11 docs=8 events=10 (expect pages = 3 + docs, docs 8 because the script skips the Room 04 transcript, events 10)
+14:24:24.768 Normal [R3-TEST] J02 items page: JOURNAL - ITEMS & ACCESS (team)
+
+Room 13 key: SECURED
+Office key: SECURED
+Screwdriver: SECURED
+Service key: SECURED
+Car keys: SECURED
+
+Fuse A: INSTALLED
+Fuse B: INSTALLED
+Fuse C: INSTALLED
+Power: OPEN
+
+Office: OPEN
+Upper floor: OPEN
+ROOM 13: OPEN
+Service gate: OPEN
+14:24:24.768 Normal [R3-TEST] L01 finale lighting: escapeRed=1 room13Red=0 (expect escapeRed=1 room13Red=0)
+14:24:26.264 Normal [R3-TEST] L02 inside ROOM 13: room13Red=1 (expect 1)
+14:24:27.767 Normal [R3-TEST] L03 left ROOM 13: room13Red=0 (expect 0)
+14:24:29.769 Normal [R3-TEST] T17 captured after 2.000000s guest=(1501.768706,1031.812633,388.193303)
+14:24:29.769 Normal [R3-TEST] N01 hybrid Guest: navigator=1 navOn=0 legs=0 syncs=3 handoffs=0 fallbacks=3 (expect navigator=1, syncs>0)
+14:24:45.801 Normal [R3-TEST] T18 solo recovery after 16.000000s (expect about 15s)
+14:24:46.401 Normal [R3-TEST] T19 hide toggle obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=0 audit=0 over=0
+14:24:46.802 Normal [R3-TEST] T20 THE TRUTH committed (expect ending=2 audit=0) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=2 audit=0 over=0
+14:24:48.003 Normal [R3-TEST] T21 night audit activated (expect audit=1; ending print follows) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=2 audit=1 over=0
+14:25:14.906 Normal [R3] ENDING COMMITTED: THE TRUTH (Ending=2)
+
+## run 18 - hybrid v1 + N02 patrol soak; stopped by the next push after the stair-landing deadlock
+14:28:18.261 Normal [R3] OnBegin buttons=63 doors=5 lights=30
+14:28:21.174 Normal [R3-TEST] T00 start obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:24.580 Normal [R3-TEST] T01 negative-prereq (expect all 0) obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:26.584 Normal [R3-TEST] T02 reception entered (expect rec=1 obj=2) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:29.788 Normal [R3-TEST] F01 light on after 3s: on=1 charge=177.000000 (expect on=1 charge 176-177)
+14:28:31.793 Normal [R3-TEST] F02 light off: on=0 charge=177.000000 (expect on=0, charge unchanged)
+14:28:31.793 Normal [R3-TEST] F03 battery: charge=180.000000 (expect 180)
+14:28:31.793 Normal [R3-TEST] F04 same battery again: charge=10.000000 (expect 10, already taken)
+14:28:31.793 Normal [R3-TEST] F05 second battery: charge=180.000000 (expect 180)
+14:28:34.999 Normal [R3-TEST] F06 run empty: on=0 charge=0.000000 (expect on=0 charge=0)
+14:28:34.999 Normal [R3-TEST] F07 key while empty: on=0 (expect 0)
+14:28:34.999 Normal [R3-TEST] F08 third battery: charge=180.000000 (expect 180)
+14:28:36.000 Normal [R3-TEST] T03 wrong code (expect reg=0) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:38.005 Normal [R3-TEST] T04 PZ-01 02-13-86 + office key (expect reg=1 okey=1 cp=1 obj=3) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:38.319 Normal [R3-GUEST] navigator ready (hidden, invulnerable)
+14:28:38.824 Normal [R3-TEST] T05 PZ-02 wrong order (expect up=0) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=1 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:39.625 Normal [R3-TEST] T06 PZ-02 solved (expect up=1 obj=4) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:40.025 Normal [R3-TEST] T07 fuse without cover (expect sA=0) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:40.626 Normal [R3-TEST] T08 wrong socket B with only fuse A (expect sB=0 cov=1) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=1 cov=1 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:42.029 Normal [R3-TEST] T09 PZ-03 power (expect pwr=1 cp=2 obj=5) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:42.235 Normal [R3-GUEST] navigator synced at (1800.000000,50.000000,386.000000) node=55
+14:28:43.030 Normal [R3-TEST] T10 truth evidence (expect truth=3) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:43.397 Normal [R3-GUEST] route fallback (Unreachable) at (1817.240339,61.653952,395.813517) dest=(2100.000000,1000.000000,463.150000) node=55
+14:28:43.431 Normal [R3-TEST] T11 panel + room 13 (expect panel=1 r13=1 obj=6) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:43.831 Normal [R3-TEST] T12 PZ-04 wrong order (expect pz4=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:44.832 Normal [R3-TEST] T13 PZ-04 solved, key before reveal (expect pz4=1 reveal=0 skey=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:51.212 Normal [R3-GUEST] navigator synced at (1597.503418,1156.326711,386.000000) node=58
+14:28:52.379 Normal [R3-GUEST] route fallback (Unreachable) at (1651.938452,1125.492757,388.881111) dest=(2100.000000,1000.000000,463.150000) node=58
+14:28:56.655 Normal [R3-TEST] T14 reveal + service route (expect reveal=1 skey=1 sdoor=1 gate=1 cp=4 obj=8) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:56.855 Normal [R3-TEST] T15 ESCAPE vote without vehicle (expect ending=0) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:28:57.264 Normal [R3-TEST] T16 car keys + ignition (expect ckeys=1 ign=1) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=0 audit=0 over=0
+14:28:57.264 Normal [R3-TEST] J01 journal pages=11 docs=8 events=10 (expect pages = 3 + docs, docs 8 because the script skips the Room 04 transcript, events 10)
+14:28:57.264 Normal [R3-TEST] J02 items page: JOURNAL - ITEMS & ACCESS (team)
+
+Room 13 key: SECURED
+Office key: SECURED
+Screwdriver: SECURED
+Service key: SECURED
+Car keys: SECURED
+
+Fuse A: INSTALLED
+Fuse B: INSTALLED
+Fuse C: INSTALLED
+Power: OPEN
+
+Office: OPEN
+Upper floor: OPEN
+ROOM 13: OPEN
+Service gate: OPEN
+14:28:57.264 Normal [R3-TEST] L01 finale lighting: escapeRed=1 room13Red=0 (expect escapeRed=1 room13Red=0)
+14:28:58.759 Normal [R3-TEST] L02 inside ROOM 13: room13Red=1 (expect 1)
+14:29:00.195 Normal [R3-GUEST] navigator synced at (1597.503418,1156.326711,386.000000) node=58
+14:29:00.262 Normal [R3-TEST] L03 left ROOM 13: room13Red=0 (expect 0)
+14:29:02.264 Normal [R3-TEST] T17 captured after 2.000000s guest=(1434.921063,1091.030994,385.999996)
+14:29:02.265 Normal [R3-TEST] N01 hybrid Guest: navigator=1 navOn=1 legs=0 syncs=3 handoffs=0 fallbacks=2 (expect navigator=1, syncs>0)
+14:29:05.404 Normal [R3-GUEST] route fallback (Unreachable) at (1434.921063,1091.030994,385.999996) dest=(1500.000000,1515.000000,386.000000) node=58
+14:29:13.219 Normal [R3-GUEST] navigator synced at (1500.000000,50.000000,386.000000) node=54
+14:29:15.890 Normal [R3-GUEST] route fallback (Unreachable) at (1720.224954,41.419397,385.999998) dest=(1800.000000,-415.000000,386.000000) node=53
+14:29:18.297 Normal [R3-TEST] T18 solo recovery after 16.000000s (expect about 15s)
+14:29:23.706 Normal [R3-GUEST] navigator synced at (1748.059960,-1503.883529,386.000000) node=50
+14:29:32.924 Normal [R3-GUEST] navigator synced at (1678.068432,-1725.000000,718.961507) node=45
+14:29:33.323 Normal [R3-TEST] N02 patrol 15s guest=(1689.337722,-1685.135289,721.565415) floor=1 node=44 navOn=1 legs=5 syncs=6 handoffs=1 fallbacks=4
+14:29:48.351 Normal [R3-TEST] N02 patrol 30s guest=(1689.337722,-1685.135289,721.565415) floor=1 node=44 navOn=1 legs=5 syncs=6 handoffs=1 fallbacks=4
+14:30:03.379 Normal [R3-TEST] N02 patrol 45s guest=(1689.337722,-1685.135289,721.565415) floor=1 node=44 navOn=1 legs=5 syncs=6 handoffs=1 fallbacks=4
+14:30:18.406 Normal [R3-TEST] N02 patrol 60s guest=(1689.337722,-1685.135289,721.565415) floor=1 node=44 navOn=1 legs=5 syncs=6 handoffs=1 fallbacks=4
+14:30:33.436 Normal [R3-TEST] N02 patrol 75s guest=(1689.337722,-1685.135289,721.565415) floor=1 node=44 navOn=1 legs=5 syncs=6 handoffs=1 fallbacks=4
+14:30:48.463 Normal [R3-TEST] N02 patrol 90s guest=(1689.337722,-1685.135289,721.565415) floor=1 node=44 navOn=1 legs=5 syncs=6 handoffs=1 fallbacks=4
+14:31:03.491 Normal [R3-TEST] N02 patrol 105s guest=(1689.337722,-1685.135289,721.565415) floor=1 node=44 navOn=1 legs=5 syncs=6 handoffs=1 fallbacks=4
+
+## run 19 - hybrid v2 (stuck rule fixed), N02/N03; THE TRUTH self-test
+14:32:38.064 Normal [R3] OnBegin buttons=63 doors=5 lights=30
+14:32:40.977 Normal [R3-TEST] T00 start obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:32:44.383 Normal [R3-TEST] T01 negative-prereq (expect all 0) obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:32:46.387 Normal [R3-TEST] T02 reception entered (expect rec=1 obj=2) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:32:49.592 Normal [R3-TEST] F01 light on after 3s: on=1 charge=177.000000 (expect on=1 charge 176-177)
+14:32:51.596 Normal [R3-TEST] F02 light off: on=0 charge=177.000000 (expect on=0, charge unchanged)
+14:32:51.596 Normal [R3-TEST] F03 battery: charge=180.000000 (expect 180)
+14:32:51.596 Normal [R3-TEST] F04 same battery again: charge=10.000000 (expect 10, already taken)
+14:32:51.596 Normal [R3-TEST] F05 second battery: charge=180.000000 (expect 180)
+14:32:54.802 Normal [R3-TEST] F06 run empty: on=0 charge=0.000000 (expect on=0 charge=0)
+14:32:54.802 Normal [R3-TEST] F07 key while empty: on=0 (expect 0)
+14:32:54.802 Normal [R3-TEST] F08 third battery: charge=180.000000 (expect 180)
+14:32:55.804 Normal [R3-TEST] T03 wrong code (expect reg=0) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:32:57.808 Normal [R3-TEST] T04 PZ-01 02-13-86 + office key (expect reg=1 okey=1 cp=1 obj=3) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:32:58.122 Normal [R3-GUEST] navigator ready (hidden, invulnerable)
+14:32:58.625 Normal [R3-TEST] T05 PZ-02 wrong order (expect up=0) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=1 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:32:59.428 Normal [R3-TEST] T06 PZ-02 solved (expect up=1 obj=4) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:32:59.828 Normal [R3-TEST] T07 fuse without cover (expect sA=0) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:33:00.429 Normal [R3-TEST] T08 wrong socket B with only fuse A (expect sB=0 cov=1) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=1 cov=1 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:33:01.830 Normal [R3-TEST] T09 PZ-03 power (expect pwr=1 cp=2 obj=5) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:33:02.037 Normal [R3-GUEST] navigator synced at (1800.000000,50.000000,386.000000) node=55
+14:33:02.833 Normal [R3-TEST] T10 truth evidence (expect truth=3) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:33:03.200 Normal [R3-GUEST] route fallback (Unreachable) at (1817.248399,61.668192,395.813845) dest=(2064.974977,854.163848,463.149996) node=55
+14:33:03.233 Normal [R3-TEST] T11 panel + room 13 (expect panel=1 r13=1 obj=6) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:33:03.634 Normal [R3-TEST] T12 PZ-04 wrong order (expect pz4=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:33:04.635 Normal [R3-TEST] T13 PZ-04 solved, key before reveal (expect pz4=1 reveal=0 skey=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:33:11.015 Normal [R3-GUEST] navigator synced at (1597.503418,1156.326711,386.000000) node=58
+14:33:12.182 Normal [R3-GUEST] route fallback (Unreachable) at (1651.916426,1125.496702,388.884012) dest=(2064.974977,854.163848,463.149996) node=58
+14:33:16.457 Normal [R3-TEST] T14 reveal + service route (expect reveal=1 skey=1 sdoor=1 gate=1 cp=4 obj=8) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:33:16.658 Normal [R3-TEST] T15 ESCAPE vote without vehicle (expect ending=0) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:33:17.066 Normal [R3-TEST] T16 car keys + ignition (expect ckeys=1 ign=1) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=0 audit=0 over=0
+14:33:17.066 Normal [R3-TEST] J01 journal pages=11 docs=8 events=10 (expect pages = 3 + docs, docs 8 because the script skips the Room 04 transcript, events 10)
+14:33:17.066 Normal [R3-TEST] J02 items page: JOURNAL - ITEMS & ACCESS (team)
+
+Room 13 key: SECURED
+Office key: SECURED
+Screwdriver: SECURED
+Service key: SECURED
+Car keys: SECURED
+
+Fuse A: INSTALLED
+Fuse B: INSTALLED
+Fuse C: INSTALLED
+Power: OPEN
+
+Office: OPEN
+Upper floor: OPEN
+ROOM 13: OPEN
+Service gate: OPEN
+14:33:17.066 Normal [R3-TEST] L01 finale lighting: escapeRed=1 room13Red=0 (expect escapeRed=1 room13Red=0)
+14:33:18.562 Normal [R3-TEST] L02 inside ROOM 13: room13Red=1 (expect 1)
+14:33:19.998 Normal [R3-GUEST] navigator synced at (1597.503418,1156.326711,386.000000) node=58
+14:33:20.065 Normal [R3-TEST] L03 left ROOM 13: room13Red=0 (expect 0)
+14:33:22.067 Normal [R3-TEST] T17 captured after 2.000000s guest=(1429.212524,1074.941016,385.999999)
+14:33:22.067 Normal [R3-TEST] N01 hybrid Guest: navigator=1 navOn=1 legs=0 syncs=3 handoffs=0 fallbacks=2 (expect navigator=1, syncs>0)
+14:33:24.605 Normal [R3-GUEST] route fallback (Unreachable) at (1429.212524,1074.941016,385.999999) dest=(1500.000000,1515.000000,386.000000) node=58
+14:33:32.421 Normal [R3-GUEST] navigator synced at (1500.000000,50.000000,386.000000) node=54
+14:33:35.091 Normal [R3-GUEST] route fallback (Unreachable) at (1715.349853,44.102916,386.000000) dest=(1800.000000,-415.000000,386.000000) node=53
+14:33:37.097 Normal [R3-TEST] T18 solo recovery after 15.000000s (expect about 15s)
+14:33:42.907 Normal [R3-GUEST] navigator synced at (1748.059960,-1503.883529,386.000000) node=50
+14:33:49.553 Normal [R3-GUEST] navigator synced at (1678.068432,-1725.000000,718.961507) node=45
+14:33:51.955 Normal [R3-GUEST] route fallback (no progress) at (1689.720492,-1685.135296,721.565431) dest=(1560.000000,-1725.000000,746.000000) node=44
+14:33:52.122 Normal [R3-TEST] N02 patrol 15s guest=(1616.341717,-1707.685497,735.387293) floor=1 node=44 navOn=0 legs=5 syncs=6 handoffs=1 fallbacks=5
+14:33:59.470 Normal [R3-GUEST] navigator synced at (1350.000000,-318.000000,746.000000) node=41
+14:34:01.272 Normal [R3-GUEST] route fallback (no progress) at (1350.000000,-356.398643,749.754792) dest=(1350.000000,0.000000,746.000000) node=41
+14:34:07.149 Normal [R3-TEST] N02 patrol 30s guest=(1350.000000,1170.000000,746.000000) floor=1 node=40 navOn=0 legs=5 syncs=7 handoffs=1 fallbacks=6
+14:34:08.787 Normal [R3-GUEST] navigator synced at (1350.000000,1560.000000,746.000000) node=40
+14:34:10.589 Normal [R3-GUEST] route fallback (no progress) at (1350.000000,1521.726360,756.000000) dest=(1350.000000,2360.000000,746.000000) node=40
+14:34:18.104 Normal [R3-GUEST] navigator synced at (316.000000,2360.000000,746.000000) node=38
+14:34:19.907 Normal [R3-GUEST] route fallback (no progress) at (354.398642,2360.000000,754.438766) dest=(-350.000000,2360.000000,746.000000) node=38
+14:34:22.177 Normal [R3-TEST] N02 patrol 45s guest=(-269.556584,2360.000000,746.963720) floor=1 node=38 navOn=0 legs=5 syncs=9 handoffs=1 fallbacks=8
+14:34:27.421 Normal [R3-GUEST] navigator synced at (-1016.000000,2360.000000,746.000000) node=36
+14:34:29.224 Normal [R3-GUEST] route fallback (no progress) at (-1054.273640,2360.000000,756.000000) dest=(-350.000000,2360.000000,746.000000) node=36
+14:34:36.738 Normal [R3-GUEST] navigator synced at (784.000000,2360.000000,746.000000) node=34
+14:34:37.204 Normal [R3-TEST] N02 patrol 60s guest=(745.726360,2360.000000,749.754885) floor=1 node=34 navOn=1 legs=5 syncs=11 handoffs=1 fallbacks=9
+14:34:38.540 Normal [R3-GUEST] route fallback (no progress) at (745.726360,2360.000000,749.754885) dest=(1350.000000,2360.000000,746.000000) node=34
+14:34:46.056 Normal [R3-GUEST] navigator synced at (1350.000000,1034.000000,746.000000) node=33
+14:34:47.858 Normal [R3-GUEST] route fallback (no progress) at (1350.000000,1072.273640,756.000000) dest=(1350.000000,0.000000,746.000000) node=33
+14:34:52.232 Normal [R3-TEST] N02 patrol 75s guest=(1350.000000,-78.000000,746.000000) floor=1 node=32 navOn=0 legs=5 syncs=12 handoffs=1 fallbacks=11
+14:34:55.373 Normal [R3-GUEST] navigator synced at (1350.000000,-858.000000,746.000000) node=32
+14:34:57.175 Normal [R3-GUEST] route fallback (no progress) at (1350.000000,-819.601357,754.438718) dest=(1350.000000,-2360.000000,746.000000) node=32
+14:35:04.690 Normal [R3-GUEST] navigator synced at (960.000000,-2360.000000,746.000000) node=31
+14:35:06.493 Normal [R3-GUEST] route fallback (no progress) at (998.398642,-2360.000000,754.438777) dest=(550.000000,-2360.000000,746.000000) node=31
+14:35:07.259 Normal [R3-TEST] N02 patrol 90s guest=(764.440070,-2360.000000,750.035721) floor=1 node=31 navOn=0 legs=5 syncs=14 handoffs=1 fallbacks=13
+14:35:14.007 Normal [R3-GUEST] navigator synced at (-896.000000,-2360.000000,746.000000) node=29
+14:35:15.810 Normal [R3-GUEST] route fallback (no progress) at (-857.601358,-2360.000000,749.754790) dest=(-1250.000000,-2360.000000,746.000000) node=29
+14:35:22.287 Normal [R3-TEST] N02 patrol 105s guest=(-38.000000,-2360.000000,746.000000) floor=1 node=27 navOn=0 legs=5 syncs=15 handoffs=1 fallbacks=14
+14:35:23.324 Normal [R3-GUEST] navigator synced at (196.000000,-2360.000000,746.000000) node=27
+14:35:31.338 Normal [R3-GUEST] route fallback (Unreachable) at (1343.546389,-1888.531783,746.218444) dest=(1495.000000,-1800.000000,746.000000) node=24
+14:35:37.320 Normal [R3-TEST] N02 patrol 120s guest=(1578.571752,-1949.998868,386.000000) floor=0 node=18 navOn=0 legs=8 syncs=16 handoffs=1 fallbacks=15
+14:35:39.154 Normal [R3-GUEST] navigator synced at (1800.000000,-2686.000000,386.000000) node=16
+14:35:41.556 Normal [R3-GUEST] route fallback (no progress) at (1790.396255,-2676.298138,396.378288) dest=(1800.000000,-3105.000000,386.000000) node=15
+14:35:49.072 Normal [R3-GUEST] navigator synced at (550.000000,-3245.000000,386.000000) node=11
+14:35:50.874 Normal [R3-GUEST] route fallback (no progress) at (588.398642,-3245.000000,394.438783) dest=(-350.000000,-3245.000000,386.000000) node=11
+14:35:58.389 Normal [R3-GUEST] navigator synced at (-1250.000000,-3245.000000,386.000000) node=9
+14:36:00.192 Normal [R3-GUEST] route fallback (no progress) at (-1211.726364,-3245.000000,396.000000) dest=(-350.000000,-3245.000000,386.000000) node=9
+14:36:07.707 Normal [R3-GUEST] navigator synced at (628.000000,-3245.000000,386.000000) node=7
+14:36:12.814 Normal [R3-GUEST] route fallback (Unreachable) at (1712.653010,-3244.904457,386.000001) dest=(1800.000000,-3105.000000,386.000000) node=5
+14:36:20.395 Normal [R3-TEST] N03 navigated chase: captured after 43.000000s, chase nav steps=0 fallbacks=19 (expect capture, chase nav steps>0)
+14:36:22.233 Normal [R3-GUEST] navigator synced at (2011.909489,-1380.653931,386.000000) node=0
+14:36:28.977 Normal [R3-GUEST] route fallback (Unreachable) at (1724.611024,-2124.553053,386.000007) dest=(1800.000000,-2700.000000,386.000000) node=4
+14:36:36.026 Normal [R3-TEST] T19 hide toggle obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=0 audit=0 over=0
+14:36:36.427 Normal [R3-TEST] T20 THE TRUTH committed (expect ending=2 audit=0) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=2 audit=0 over=0
+14:36:37.627 Normal [R3-TEST] T21 night audit activated (expect audit=1; ending print follows) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=2 audit=1 over=0
+14:37:04.529 Normal [R3] ENDING COMMITTED: THE TRUTH (Ending=2)
+
+## run 20 - hybrid v3 (ground floor only, patrol legs run to the node); stopped by the next push
+14:39:08.609 Normal [R3] OnBegin buttons=63 doors=5 lights=30
+14:39:11.522 Normal [R3-TEST] T00 start obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:14.928 Normal [R3-TEST] T01 negative-prereq (expect all 0) obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:16.932 Normal [R3-TEST] T02 reception entered (expect rec=1 obj=2) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:20.137 Normal [R3-TEST] F01 light on after 3s: on=1 charge=177.000000 (expect on=1 charge 176-177)
+14:39:22.142 Normal [R3-TEST] F02 light off: on=0 charge=177.000000 (expect on=0, charge unchanged)
+14:39:22.142 Normal [R3-TEST] F03 battery: charge=180.000000 (expect 180)
+14:39:22.142 Normal [R3-TEST] F04 same battery again: charge=10.000000 (expect 10, already taken)
+14:39:22.142 Normal [R3-TEST] F05 second battery: charge=180.000000 (expect 180)
+14:39:25.347 Normal [R3-TEST] F06 run empty: on=0 charge=0.000000 (expect on=0 charge=0)
+14:39:25.347 Normal [R3-TEST] F07 key while empty: on=0 (expect 0)
+14:39:25.347 Normal [R3-TEST] F08 third battery: charge=180.000000 (expect 180)
+14:39:26.349 Normal [R3-TEST] T03 wrong code (expect reg=0) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:28.353 Normal [R3-TEST] T04 PZ-01 02-13-86 + office key (expect reg=1 okey=1 cp=1 obj=3) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:28.667 Normal [R3-GUEST] navigator ready (hidden, invulnerable)
+14:39:29.171 Normal [R3-TEST] T05 PZ-02 wrong order (expect up=0) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=1 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:29.972 Normal [R3-TEST] T06 PZ-02 solved (expect up=1 obj=4) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:30.373 Normal [R3-TEST] T07 fuse without cover (expect sA=0) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:30.975 Normal [R3-TEST] T08 wrong socket B with only fuse A (expect sB=0 cov=1) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=1 cov=1 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:32.376 Normal [R3-TEST] T09 PZ-03 power (expect pwr=1 cp=2 obj=5) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:32.582 Normal [R3-GUEST] navigator synced at (1800.000000,50.000000,386.000000) node=55
+14:39:33.378 Normal [R3-TEST] T10 truth evidence (expect truth=3) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:33.745 Normal [R3-GUEST] route fallback (Unreachable) at (1817.256676,61.673574,395.813796) dest=(2064.985387,854.160673,463.149997) node=55
+14:39:33.779 Normal [R3-TEST] T11 panel + room 13 (expect panel=1 r13=1 obj=6) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:34.179 Normal [R3-TEST] T12 PZ-04 wrong order (expect pz4=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:35.180 Normal [R3-TEST] T13 PZ-04 solved, key before reveal (expect pz4=1 reveal=0 skey=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:41.560 Normal [R3-GUEST] navigator synced at (1597.503418,1156.326711,386.000000) node=58
+14:39:42.727 Normal [R3-GUEST] route fallback (Unreachable) at (1648.603248,1129.784351,389.153053) dest=(2064.985387,854.160673,463.149997) node=58
+14:39:47.003 Normal [R3-TEST] T14 reveal + service route (expect reveal=1 skey=1 sdoor=1 gate=1 cp=4 obj=8) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:47.204 Normal [R3-TEST] T15 ESCAPE vote without vehicle (expect ending=0) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:39:47.612 Normal [R3-TEST] T16 car keys + ignition (expect ckeys=1 ign=1) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=0 audit=0 over=0
+14:39:47.612 Normal [R3-TEST] J01 journal pages=11 docs=8 events=10 (expect pages = 3 + docs, docs 8 because the script skips the Room 04 transcript, events 10)
+14:39:47.612 Normal [R3-TEST] J02 items page: JOURNAL - ITEMS & ACCESS (team)
+
+Room 13 key: SECURED
+Office key: SECURED
+Screwdriver: SECURED
+Service key: SECURED
+Car keys: SECURED
+
+Fuse A: INSTALLED
+Fuse B: INSTALLED
+Fuse C: INSTALLED
+Power: OPEN
+
+Office: OPEN
+Upper floor: OPEN
+ROOM 13: OPEN
+Service gate: OPEN
+14:39:47.613 Normal [R3-TEST] L01 finale lighting: escapeRed=1 room13Red=0 (expect escapeRed=1 room13Red=0)
+14:39:49.107 Normal [R3-TEST] L02 inside ROOM 13: room13Red=1 (expect 1)
+14:39:50.544 Normal [R3-GUEST] navigator synced at (1597.503418,1156.326711,386.000000) node=58
+14:39:50.611 Normal [R3-TEST] L03 left ROOM 13: room13Red=0 (expect 0)
+14:39:53.047 Normal [R3-GUEST] route fallback (no progress) at (1651.924425,1125.493344,388.882566) dest=(1457.530000,1000.000000,463.150000) node=58
+14:39:53.614 Normal [R3-TEST] T17 captured after 3.000000s guest=(1515.821119,1037.630439,388.882566)
+14:39:53.614 Normal [R3-TEST] N01 hybrid Guest: navigator=1 navOn=0 legs=0 syncs=3 handoffs=0 fallbacks=3 (expect navigator=1, syncs>0)
+14:40:00.062 Normal [R3-GUEST] navigator synced at (1640.000000,1000.000000,386.000000) node=56
+14:40:01.230 Normal [R3-GUEST] route fallback (Unreachable) at (1627.826418,1038.287964,405.239165) dest=(1500.000000,515.000000,386.000000) node=56
+14:40:09.045 Normal [R3-GUEST] navigator synced at (1819.445244,-575.537292,386.000000) node=51
+14:40:09.647 Normal [R3-TEST] T18 solo recovery after 16.000000s (expect about 15s)
+14:40:24.673 Normal [R3-TEST] N02 patrol 15s guest=(1979.046647,-1137.240384,386.181303) floor=0 node=51 navOn=1 legs=0 syncs=5 handoffs=0 fallbacks=4
+14:40:26.778 Normal [R3-GUEST] route fallback (Blocked) at (1979.046647,-1137.240384,386.181303) dest=(2060.000000,-1510.000000,386.000000) node=51
+14:40:30.085 Normal [R3-GUEST] navigator synced at (1592.089939,-1500.825293,386.000000) node=50
+14:40:39.701 Normal [R3-TEST] N02 patrol 30s guest=(1601.455230,-1499.595153,396.380254) floor=0 node=49 navOn=1 legs=1 syncs=6 handoffs=0 fallbacks=5
+14:40:45.313 Normal [R3-GUEST] route fallback (Blocked) at (1601.455230,-1499.595153,396.380254) dest=(1550.000000,-2050.000000,386.000000) node=49
+14:40:54.730 Normal [R3-TEST] N02 patrol 45s guest=(1350.000000,-1566.000000,746.000000) floor=1 node=41 navOn=0 legs=1 syncs=6 handoffs=0 fallbacks=6
+14:41:09.757 Normal [R3-TEST] N02 patrol 60s guest=(1350.000000,2262.000000,746.000000) floor=1 node=40 navOn=0 legs=1 syncs=6 handoffs=0 fallbacks=6
+14:41:24.786 Normal [R3-TEST] N02 patrol 75s guest=(-272.000000,2360.000000,746.000000) floor=1 node=35 navOn=0 legs=1 syncs=6 handoffs=0 fallbacks=6
+14:41:39.813 Normal [R3-TEST] N02 patrol 90s guest=(1350.000000,176.000000,746.000000) floor=1 node=33 navOn=0 legs=1 syncs=6 handoffs=0 fallbacks=6
+14:41:54.841 Normal [R3-TEST] N02 patrol 105s guest=(160.000000,-2360.000000,746.000000) floor=1 node=30 navOn=0 legs=1 syncs=6 handoffs=0 fallbacks=6
+14:42:09.868 Normal [R3-TEST] N02 patrol 120s guest=(1096.000000,-2360.000000,746.000000) floor=1 node=26 navOn=0 legs=1 syncs=6 handoffs=0 fallbacks=6
+14:42:18.185 Warning (Rolling Back) TeleportTo error: Something is colliding with the requested destination, target destination: {Scale: {x=1.000000,y=1.000000,z=1.000000} Rotation: {Axis: {x=1.000000,y=0.000000,z=0.000000} Angle: 0.000000} Translation: {x=1766.231104,y=-1875.000000,z=572.888662}}.
+14:42:18.485 Warning (Rolling Back) TeleportTo error: Something is colliding with the requested destination, target destination: {Scale: {x=1.000000,y=1.000000,z=1.000000} Rotation: {Axis: {x=1.000000,y=0.000000,z=0.000000} Angle: 0.000000} Translation: {x=1699.346655,y=-1875.000000,z=532.757993}}.
+14:42:18.786 Warning (Rolling Back) TeleportTo error: Something is colliding with the requested destination, target destination: {Scale: {x=1.000000,y=1.000000,z=1.000000} Rotation: {Axis: {x=1.000000,y=0.000000,z=0.000000} Angle: 0.000000} Translation: {x=1632.462207,y=-1875.000000,z=492.627324}}.
+14:42:19.087 Warning (Rolling Back) TeleportTo error: Something is colliding with the requested destination, target destination: {Scale: {x=1.000000,y=1.000000,z=1.000000} Rotation: {Axis: {x=1.000000,y=0.000000,z=0.000000} Angle: 0.000000} Translation: {x=1600.000000,y=-1875.000000,z=473.150000}}.
+14:42:19.388 Normal [R3-GUEST] navigator synced at (1578.571752,-1949.998868,386.000000) node=18
+14:42:21.623 Normal [R3-GUEST] route fallback (Unreachable) at (1735.782669,-2095.660884,385.999996) dest=(1800.000000,-2700.000000,386.000000) node=16
+14:42:24.896 Normal [R3-TEST] N02 patrol 135s guest=(1800.000000,-2934.000000,386.000000) floor=0 node=15 navOn=0 legs=3 syncs=7 handoffs=0 fallbacks=7
+
+## run 21 - hybrid v4 (patrol on the authored route, navigated chase on the ground floor), N02/N03; THE TRUTH self-test
+14:43:50.148 Normal [R3] OnBegin buttons=63 doors=5 lights=30
+14:43:53.061 Normal [R3-TEST] T00 start obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:43:56.467 Normal [R3-TEST] T01 negative-prereq (expect all 0) obj=1 cp=0 rec=0 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:43:58.472 Normal [R3-TEST] T02 reception entered (expect rec=1 obj=2) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:01.677 Normal [R3-TEST] F01 light on after 3s: on=1 charge=177.000000 (expect on=1 charge 176-177)
+14:44:03.681 Normal [R3-TEST] F02 light off: on=0 charge=177.000000 (expect on=0, charge unchanged)
+14:44:03.681 Normal [R3-TEST] F03 battery: charge=180.000000 (expect 180)
+14:44:03.681 Normal [R3-TEST] F04 same battery again: charge=10.000000 (expect 10, already taken)
+14:44:03.681 Normal [R3-TEST] F05 second battery: charge=180.000000 (expect 180)
+14:44:06.887 Normal [R3-TEST] F06 run empty: on=0 charge=0.000000 (expect on=0 charge=0)
+14:44:06.887 Normal [R3-TEST] F07 key while empty: on=0 (expect 0)
+14:44:06.887 Normal [R3-TEST] F08 third battery: charge=180.000000 (expect 180)
+14:44:07.888 Normal [R3-TEST] T03 wrong code (expect reg=0) obj=2 cp=0 rec=1 reg=0 okey=0 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:09.893 Normal [R3-TEST] T04 PZ-01 02-13-86 + office key (expect reg=1 okey=1 cp=1 obj=3) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=0 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:10.207 Normal [R3-GUEST] navigator ready (hidden, invulnerable)
+14:44:10.711 Normal [R3-TEST] T05 PZ-02 wrong order (expect up=0) obj=3 cp=1 rec=1 reg=1 okey=1 odoor=1 up=0 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:11.512 Normal [R3-TEST] T06 PZ-02 solved (expect up=1 obj=4) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=0 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:11.913 Normal [R3-TEST] T07 fuse without cover (expect sA=0) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=0 cov=0 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:12.514 Normal [R3-TEST] T08 wrong socket B with only fuse A (expect sB=0 cov=1) obj=4 cp=1 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=0 fC=0 sd=1 cov=1 sA=0 sB=0 sC=0 pwr=0 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:13.916 Normal [R3-TEST] T09 PZ-03 power (expect pwr=1 cp=2 obj=5) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=0 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:14.123 Normal [R3-GUEST] navigated chase from (1800.000000,50.000000,386.000000)
+14:44:14.918 Normal [R3-TEST] T10 truth evidence (expect truth=3) obj=5 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=0 r13=0 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:14.951 Normal [R3-GUEST] chase fallback (Unreachable) at (1817.179188,73.619677,393.048930) target=(2097.680000,990.270000,463.150000)
+14:44:15.319 Normal [R3-TEST] T11 panel + room 13 (expect panel=1 r13=1 obj=6) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:15.719 Normal [R3-TEST] T12 PZ-04 wrong order (expect pz4=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=0 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:16.720 Normal [R3-TEST] T13 PZ-04 solved, key before reveal (expect pz4=1 reveal=0 skey=0) obj=6 cp=3 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=0 skey=0 sdoor=0 gate=0 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:20.662 Normal [R3-GUEST] navigated chase from (1555.006837,1312.653422,386.000000)
+14:44:21.495 Normal [R3-GUEST] chase fallback (Unreachable) at (1577.713943,1294.442452,393.768345) target=(2097.680000,990.270000,463.150000)
+14:44:27.207 Normal [R3-GUEST] navigated chase from (1542.496582,1358.673289,386.000000)
+14:44:28.040 Normal [R3-GUEST] chase fallback (Unreachable) at (1575.613932,1407.338701,386.000000) target=(2097.680000,990.270000,463.150000)
+14:44:28.542 Normal [R3-TEST] T14 reveal + service route (expect reveal=1 skey=1 sdoor=1 gate=1 cp=4 obj=8) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:28.743 Normal [R3-TEST] T15 ESCAPE vote without vehicle (expect ending=0) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=0 ign=0 ending=0 audit=0 over=0
+14:44:29.151 Normal [R3-TEST] T16 car keys + ignition (expect ckeys=1 ign=1) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=0 audit=0 over=0
+14:44:29.151 Normal [R3-TEST] J01 journal pages=11 docs=8 events=10 (expect pages = 3 + docs, docs 8 because the script skips the Room 04 transcript, events 10)
+14:44:29.151 Normal [R3-TEST] J02 items page: JOURNAL - ITEMS & ACCESS (team)
+
+Room 13 key: SECURED
+Office key: SECURED
+Screwdriver: SECURED
+Service key: SECURED
+Car keys: SECURED
+
+Fuse A: INSTALLED
+Fuse B: INSTALLED
+Fuse C: INSTALLED
+Power: OPEN
+
+Office: OPEN
+Upper floor: OPEN
+ROOM 13: OPEN
+Service gate: OPEN
+14:44:29.152 Normal [R3-TEST] L01 finale lighting: escapeRed=1 room13Red=0 (expect escapeRed=1 room13Red=0)
+14:44:30.647 Normal [R3-TEST] L02 inside ROOM 13: room13Red=1 (expect 1)
+14:44:32.149 Normal [R3-TEST] L03 left ROOM 13: room13Red=0 (expect 0)
+14:44:33.149 Normal [R3-TEST] T17 captured after 1.000000s guest=(1489.641383,1035.455783,386.000000)
+14:44:33.150 Normal [R3-TEST] N01 hybrid Guest: navigator=1 chases=3 chase steps=6 fallbacks=3 (expect navigator=1)
+14:44:48.178 Normal [R3-TEST] T18 solo recovery after 15.000000s (expect about 15s)
+14:45:03.204 Normal [R3-TEST] N02 patrol 15s guest=(1350.000000,-1410.000000,746.000000) floor=1 node=41 navOn=0 chases=3 fallbacks=3 (expect navOn=0: patrol stays on the route)
+14:45:18.233 Normal [R3-TEST] N02 patrol 30s guest=(1350.000000,2360.000000,746.000000) floor=1 node=39 navOn=0 chases=3 fallbacks=3 (expect navOn=0: patrol stays on the route)
+14:45:33.262 Normal [R3-TEST] N02 patrol 45s guest=(-116.000000,2360.000000,746.000000) floor=1 node=35 navOn=0 chases=3 fallbacks=3 (expect navOn=0: patrol stays on the route)
+14:45:48.290 Normal [R3-TEST] N02 patrol 60s guest=(1350.000000,20.000000,746.000000) floor=1 node=33 navOn=0 chases=3 fallbacks=3 (expect navOn=0: patrol stays on the route)
+14:46:03.319 Normal [R3-TEST] N02 patrol 75s guest=(4.000000,-2360.000000,746.000000) floor=1 node=30 navOn=0 chases=3 fallbacks=3 (expect navOn=0: patrol stays on the route)
+14:46:18.350 Normal [R3-TEST] N02 patrol 90s guest=(1252.000000,-2360.000000,746.000000) floor=1 node=26 navOn=0 chases=3 fallbacks=3 (expect navOn=0: patrol stays on the route)
+14:46:33.385 Normal [R3-TEST] N02 patrol 105s guest=(1800.000000,-3245.000000,386.000000) floor=0 node=13 navOn=0 chases=3 fallbacks=3 (expect navOn=0: patrol stays on the route)
+14:46:33.481 Normal [R3-GUEST] navigated chase from (1800.000000,-3245.000000,386.000000)
+14:46:57.527 Normal [R3-GUEST] navigated chase from (1228.000000,-3245.000000,386.000000)
+14:46:58.829 Normal [R3-GUEST] navigated chase from (1286.874963,-3275.311343,392.548665)
+14:47:00.132 Normal [R3-GUEST] navigated chase from (1321.213934,-3269.792507,396.095620)
+14:47:01.735 Normal [R3-GUEST] navigated chase from (1288.686446,-3252.219434,385.999998)
+14:47:03.638 Normal [R3-GUEST] navigated chase from (1316.104070,-3258.315835,385.999998)
+14:47:06.545 Normal [R3-GUEST] navigated chase from (1201.835727,-3235.094425,385.999999)
+14:47:07.847 Normal [R3-GUEST] navigated chase from (1091.562122,-3164.341337,385.999999)
+14:47:09.849 Normal [R3-GUEST] chase fallback (no progress) at (1086.457848,-3152.051732,394.170897) target=(1800.000000,-2200.000000,463.150000)
+14:47:13.457 Normal [R3-TEST] N03 navigated chase: captured after 40.000000s, chase nav steps=12 fallbacks=4 (expect capture, chase nav steps>0)
+14:47:30.092 Normal [R3-TEST] T19 hide toggle obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=0 audit=0 over=0
+14:47:30.492 Normal [R3-TEST] T20 THE TRUTH committed (expect ending=2 audit=0) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=2 audit=0 over=0
+14:47:31.693 Normal [R3-TEST] T21 night audit activated (expect audit=1; ending print follows) obj=8 cp=4 rec=1 reg=1 okey=1 odoor=1 up=1 fA=1 fB=1 fC=1 sd=1 cov=1 sA=1 sB=1 sC=1 pwr=1 truth=3 panel=1 r13=1 pz4=1 reveal=1 skey=1 sdoor=1 gate=1 ckeys=1 ign=1 ending=2 audit=1 over=0
+14:47:58.597 Normal [R3] ENDING COMMITTED: THE TRUTH (Ending=2)

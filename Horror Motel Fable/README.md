@@ -106,7 +106,7 @@ Use OWNER-APPROVED DESIGN, CANONICAL DOCUMENT, PROPOSED, ENGINE-VERIFIED, EDITOR
 ## R3 implementation batch 01 (2026-11-16)
 - [CLAUDE_ENVIRONMENT_BASELINE.md](CLAUDE_ENVIRONMENT_BASELINE.md) — native project identity, backup and restore points.
 - [R3_BATCH_01_EXECUTION_REPORT.md](R3_BATCH_01_EXECUTION_REPORT.md) — what was built in UEFN, decisions, test results, defects and blockers.
-- [R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md](R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md) — NPC navigation proposal and Phase 1 result (ground floor PASS, stair FAIL; owner choice pending)
+- [R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md](R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md) — NPC navigation proposal, Phase 1 result and decision R3-DEC-026 (waypoint Guest kept)
 - [R3_BATCH_03_EXECUTION_REPORT.md](R3_BATCH_03_EXECUTION_REPORT.md) — batch 03 part 1: all three endings re-verified, R3-DEF-001 fixed, server performance analysis
 - [R3_BATCH_02_EXECUTION_REPORT.md](R3_BATCH_02_EXECUTION_REPORT.md) — batch 02: first-party fit-out, THE GUEST interim body, audio/VFX, validation, self-test run 10, performance sample
 - [R3_B02_QA_ACCEPTANCE_REPORT.md](R3_B02_QA_ACCEPTANCE_REPORT.md) — batch 02 QA and acceptance position
