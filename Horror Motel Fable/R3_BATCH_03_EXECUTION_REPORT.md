@@ -12,7 +12,8 @@ Previous batch: [R3_BATCH_02_EXECUTION_REPORT.md](R3_BATCH_02_EXECUTION_REPORT.m
 | PERF-B03-01 server frame time and UObject count | **PARTIAL** — strong evidence that the 33.4 ms server frame is a fixed 30 Hz tick, not load; island memory 16.8 MB of 300 MB. Empty-template baseline still NOT RUN |
 | QA-B03-01 human solo play-through | NOT RUN — needs a human player |
 | QA-B03-02 2P/4P, disconnect/rejoin | NOT RUN — needs more clients |
-| R3-PROP-001, ART-B03-01, AUD-B03-01, LD-B03-01 | Not started in this part; unchanged blockers (section 6) |
+| R3-PROP-001 NPC navigation proposal | **COMPLETED (proposal)** — new test: the engine nav config is also refused by validation (18 disallowed references); installed templates checked; two-phase plan awaiting owner decision. See [R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md](R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md) |
+| ART-B03-01, AUD-B03-01, LD-B03-01 | Not started; unchanged blockers (section 6) |
 
 ## 2. Defect found: R3-DEF-001 — THE NEW GUEST committed without a separate confirmation
 
@@ -78,11 +79,11 @@ Still NOT RUN: an empty UEFN template island on the same machine for the server 
 | R3-BLK-004 2P/4P, disconnect/rejoin | NOT RUN — one client only |
 | R3-BLK-005 Human walk-through, legibility, fairness | NOT RUN |
 | R3-BLK-008 Performance | PARTIAL — server tick explained (section 4), baseline missing |
-| R3-BLK-010 NPC navigation | BLOCKED — R3-PROP-001 needs an approved structural proposal |
+| R3-BLK-010 NPC navigation | BLOCKED — every in-project route refused by validation (batch 01 test 2, batch 03 test 3); owner decision PROP-001-D1 pending ([R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md](R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md)) |
 
 ## 7. Next dependency-ready tasks
 
 1. QA-B03-01 / QA-B03-02 — need a human player and extra clients (owner or testers). When a tester runs NEW GUEST, check that the invitation is readable before the second press.
 2. PERF-B03-01 baseline — empty template island on the same machine; done when the editor can be switched to a second project without risk to this one.
-3. R3-PROP-001 — write the navigation migration proposal (structural; owner approval before any migration).
+3. R3-PROP-001 — proposal written; Phase 1 (separate throw-away test project) starts only on owner decision PROP-001-D1.
 4. ART-B03-01 / AUD-B03-01 — need external source files.

@@ -305,3 +305,4 @@ Status vocabulary: COMPLETED / PARTIAL / BLOCKED / NOT RUN. Detail: [R3_BATCH_03
 | PERF-B03-01 | Server frame time and UObject count | PARTIAL | B02-12 | — | evidence/B03/B03_spatial_profiler.json; report §4 | Spatial Profiler, server source | empty-island baseline needs a second project | baseline run |
 | QA-B03-01 | Human solo play-through and legibility | NOT RUN | B02 | — | — | — | needs a human player | — |
 | QA-B03-02 | 2P/4P, disconnect/rejoin, join in progress | NOT RUN | B02 | — | — | — | needs extra clients | — |
+| R3-PROP-001 | NPC navigation proposal (two-phase: throw-away template test, then migration) | COMPLETED (proposal); decision PENDING | B02-07 | R3_PROP_001_NPC_NAVIGATION_PROPOSAL.md | evidence/B03/B03_navtest_validation.log | engine nav config test (refused, reverted, validation PASS after revert) | owner decision PROP-001-D1 | Phase 1 on approval |
