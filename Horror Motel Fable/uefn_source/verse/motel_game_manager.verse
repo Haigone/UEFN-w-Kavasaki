@@ -1426,7 +1426,8 @@ motel_game_manager := class(creative_device):
 
     # ================= GATE D: NPC Spawner navigation proof =================
     NpcProofStart()<suspends>:void =
-        Sleep(4.0)
+        # R3-PROP-001 phase 1: give the dynamic UEFN navmesh time to build on the server before the first leg
+        Sleep(30.0)
         Print("[R3-NPC] spawning proof NPC")
         GuestSpawner.Enable()
         GuestSpawner.Spawn()
@@ -1436,10 +1437,20 @@ motel_game_manager := class(creative_device):
 
     NpcProofRun(Npc:agent)<suspends>:void =
         Print("[R3-NPC] spawned")
-        Sleep(2.0)
+        # R3-PROP-001 phase 1: the spawner sits inside sealed U-SERVICE, so first prove short legs there,
+        # then open the five scripted doors, move the NPC out to the stair foot and wait for tiles there
+        Sleep(15.0)
         if (FC := Npc.GetFortCharacter[], Nav := FC.GetNavigatable[]):
-            Names:[]string = array{"reception", "stair foot", "landing", "upper landing", "north balcony", "east balcony N", "east balcony S", "west balcony S", "back to stair top", "back to ground", "storage", "east corridor"}
-            Pts:[]vector3 = array{P(26.9, 56.6, 0.0), P(23.25, 51.7, 0.0), P(24.0, 55.6, 1.8), P(24.75, 51.7, 3.6), P(24.0, 49.5, 3.6), P(65.6, 49.5, 3.6), P(65.6, 23.5, 3.6), P(18.4, 23.5, 3.6), P(24.75, 51.7, 3.6), P(23.25, 51.7, 0.0), P(52.0, 52.4, 0.0), P(74.45, 32.5, 0.0)}
+            for (Near : array{P(42.5, 52.5, 0.0), P(42.5, 58.5, 0.0)}):
+                R0 := Nav.NavigateTo(MakeNavigationTarget(Near), ?MovementType := movement_type.Walking, ?ReachRadius := 80.0)
+                Print("[R3-NPC] near leg in U-SERVICE: {if (R0 = navigation_result.Reached) then "Reached" else "not reached"}")
+            for (DI := 0..4):
+                OpenDoor(DI)
+            if (FC.TeleportTo[P(23.25, 51.2, 0.1), IdentityRotation()]):
+                Print("[R3-NPC] doors open, NPC moved to stair foot")
+            Sleep(10.0)
+            Names:[]string = array{"stair foot", "landing", "upper landing", "north balcony", "east balcony N", "east balcony S", "west balcony S", "back to stair top", "back to ground", "reception", "storage", "east corridor"}
+            Pts:[]vector3 = array{P(23.25, 51.7, 0.0), P(24.0, 55.6, 1.8), P(24.75, 51.7, 3.6), P(24.0, 49.5, 3.6), P(65.6, 49.5, 3.6), P(65.6, 23.5, 3.6), P(18.4, 23.5, 3.6), P(24.75, 51.7, 3.6), P(23.25, 51.7, 0.0), P(26.9, 56.6, 0.0), P(52.0, 52.4, 0.0), P(74.45, 32.5, 0.0)}
             var Ok:int = 0
             for (I -> Target : Pts, Name := Names[I]):
                 Start := Now()

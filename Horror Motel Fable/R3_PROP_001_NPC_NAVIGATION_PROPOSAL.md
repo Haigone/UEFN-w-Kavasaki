@@ -1,6 +1,6 @@
 # R3-PROP-001 — NPC NAVIGATION FOR THE GUEST (owner proposal)
 
-Status: **PROPOSED — awaiting owner decision.** Nothing in this file is implemented beyond the evidence tests in §2.
+Status: **PHASE 1 RUN (2026-11-23) — owner approved Phase 1 and directed it to run in this same project, not a new one. Result: PARTIAL. See §7.** The level was returned to the waypoint baseline afterwards.
 Date: 2026-11-23. Build: UEFN 43.10. Project: MotelHorrorFable (map `MotelHorrorFable`). Blocker: R3-BLK-010.
 Authority: [CLAUDE_CANONICAL_EXECUTION_BRIEF_R3.md](CLAUDE_CANONICAL_EXECUTION_BRIEF_R3.md) §4 GATE D/F and §6 ("NPC navigation failure: authored waypoint patrol…"), [CLAUDE_AUTONOMOUS_EXECUTION_ADDENDUM_R1.md](CLAUDE_AUTONOMOUS_EXECUTION_ADDENDUM_R1.md) §3 (owner approval needed for changes to approved structure and for anything irreversible), [MONSTER_AI_BEHAVIOUR_SPEC.md](MONSTER_AI_BEHAVIOUR_SPEC.md), [UEFN_FEATURE_COMPATIBILITY_MATRIX_R1.md](UEFN_FEATURE_COMPATIBILITY_MATRIX_R1.md).
 
@@ -82,3 +82,84 @@ Watch UEFN release notes for a supported way to enable navigation on Blank/Simpl
 - **L'unica strada rimasta:** i modelli di isola "legacy" di UEFN (per esempio Temperate 60×60 e FlatGrid 105×105) nascono con la navigazione già configurata. Non so ancora se superano la convalida e se l'NPC riesce davvero a camminare su porte e scale.
 - **Proposta:** prima una prova in un progetto separato e usa-e-getta (Fase 1), senza toccare il gioco attuale. Solo se riesce, una seconda decisione per spostare il gioco in un nuovo progetto (Fase 2). Lo spostamento cambia il codice dell'isola ma mantiene la geometria R2.3 alle stesse coordinate.
 - **Senza approvazione:** THE GUEST resta sul percorso a tappe, come previsto dalla specifica.
+
+## 7. Phase 1 result (2026-11-23, same project)
+
+**Owner direction:** "fallo nello stesso progetto senza crearne un altro". Phase 1 therefore ran in `MotelHorrorFable` on the real R2.3 geometry, not in a throw-away project. Every added actor was tagged `R3_NAVTEST` and removed afterwards.
+
+### 7.1 Supported route found
+
+UEFN 43.10 ships its own navigation classes, which pass validation where the engine/Athena ones do not:
+
+| Piece | Class | Role |
+|---|---|---|
+| Nav config override (actor) | `/Script/FortniteAI.UEFNNavSystemConfigOverride` | Turns navigation on for the level without touching the world settings' `NullNavSysConfig` |
+| Nav bounds | `/Script/FortniteAI.UEFNNavMeshBoundsVolume` | Area to build (test: 100 × 100 × 16 m over the site) |
+| Generated data | `/Script/FortniteAI.UEFNNavMesh_Medium` (agent `UEFNMedium`: radius 42 cm, height 150 cm, max step 64 cm, max slope 44.5°, cells 38/24/19 cm, runtime generation DYNAMIC) | Navmesh |
+| Optional flag | `FortWorldSettings.bUseAutomaticUGCNavigation` | Was tried on top; no visible difference in the results |
+
+Validation: **PASS** with these actors (no disallowed references), unlike tests 2–3 in §2.
+
+### 7.2 NPC proof (NPC Spawner + Verse `NavigateTo`), runtime
+
+Raw log: [evidence/B03/B03_PROP001_phase1_npc_navigation.log](evidence/B03/B03_PROP001_phase1_npc_navigation.log).
+
+| Run | Setup | Reached |
+|---|---|---|
+| 1 | override + bounds, proof waits 2 s after spawn | 0/12 (all `Unreachable` in 0.03 s) |
+| 2 | + proof waits 30 s before spawn | 0/12 |
+| 3 | + `bUseAutomaticUGCNavigation` | 0/12 |
+| 4 | + 15 s after spawn and two 3 m legs | **2/14**, both 3 m legs reached; repeated identically in run 5 |
+| 6 | + the five scripted doors opened, NPC teleported out of U-SERVICE to the stair foot, 10 s wait | **5/12 + 2/2 near legs** |
+| 7 | same as 6 (match restarted) | 5/12 + 2/2, identical leg by leg: repeatable |
+
+Regression after the reversal: scripted THE TRUTH run 16 PASS (T00–T21, `ENDING COMMITTED: THE TRUTH`), 0 Verse runtime errors, validation PASS ([evidence/B03/B03_run16_TRUTH_after_navtest_revert.log](evidence/B03/B03_run16_TRUTH_after_navtest_revert.log)).
+
+Why runs 1–5 failed on long legs: the `GUEST NPC SPAWNER` stands inside **U-SERVICE** (design ≈ 42.5, 55.5), the sealed room with no door (GEO-A18). Nothing outside it is reachable from there, which is correct. Tiles also need time to build around the NPC after it spawns.
+
+Run 6 per leg:
+
+| Leg | Result |
+|---|---|
+| near 3 m S / N (inside U-SERVICE) | Reached / Reached |
+| stair foot | Reached |
+| landing (+1.8 m) | Reported Reached, but the NPC stayed at ground height (Z 463): it stopped below the landing, not on it |
+| upper landing, north balcony, east balcony N, east balcony S, west balcony S, back to stair top | **Unreachable** |
+| back to ground | Reached |
+| reception | Reached |
+| storage | Unreachable (route blocked; cause not isolated) |
+| east corridor | **Reached after a 17.6 s walk across the ground floor** |
+
+### 7.3 Why the stair fails (editor diagnosis)
+
+- Navmesh projection on every step and on the landing of STAIR-01: **none**. It starts only at east-flight step 8 and the nosing, which is the upper floor edge.
+- Each flight is 1.20 m wide between the rail and the central divider (R2.3 STAIR_PLAN_R2), about 1.26 m clear. The `UEFNMedium` agent erodes 42 cm from each side, which leaves about 42 cm. At the 38 cm cell size used for this area that is about one cell, and it is discarded.
+- Step rise (18 cm) and slope (33°) are well inside the agent limits (64 cm, 44.5°), so the problem is width, not height.
+- The bounds volume exposes no resolution setting. The UEFN **Nav Modifier** device offers only BLOCK / AVOID, so the finer 19–24 cm cells cannot be forced on the stair.
+
+### 7.4 Conclusion
+
+| Gate D item | Result |
+|---|---|
+| Supported navigation in this project | **PASS** (UEFN override + bounds; validation PASS) |
+| Ground-floor NPC navigation | **PASS** (5 legs incl. a 40 m walk) |
+| Upper-floor navmesh exists | PASS (projections at Z ≈ 748) |
+| Stair traversal (floor to floor) | **FAIL** — 1.2 m flights too narrow for the only UEFN agent |
+| Visible character for THE GUEST | still BLOCKED (spawner uses the default Fortnite character; R3-BLK-001) |
+
+A fully navigating Guest on both floors is **not** possible with the approved R2.3 stair. Paths forward, all for the owner:
+
+1. **Hybrid Guest (no geometry change):** NPC navigation on each floor; floor changes are scripted while the Guest is out of every player's sight (the brief forbids teleporting a visible NPC). Still needs the custom character (ART-B03-01), so the waypoint Guest stays until then.
+2. **R2.4 stair proposal:** widen each flight to at least 1.60–1.70 m clear, or replace the dog-leg with a single wider flight. This changes approved structure and needs a separate owner approval.
+3. **Keep the waypoint Guest** (current baseline). The ground-floor result is still useful later for patrol/investigate behaviour.
+
+### 7.5 Reversal and state after the test
+
+- The level was restored by hand after run 6. Removed: `R3 NAVTEST config override`, `R3 NAVTEST bounds`, `UEFNNavMesh_Medium-UEFNMedium`, `R3 NAVTEST stair nav modifier`.
+- `bUseAutomaticUGCNavigation` = false, `NpcNavProof` = false, world settings still `NullNavSysConfig`; 655 level actors.
+- No external actor file references the test classes; island settings unchanged (02:00, 40 %, fog 20 % black).
+- The improved proof routine (spawn wait, U-SERVICE near legs, door opening, move to stair foot) stays in Verse and only runs with `NpcNavProof`.
+
+### 7.6 Incident during Phase 1
+
+While trying to bring the editor window to the front, `open_application` started a **second** UEFN instance. While closing it, I clicked the MotelHorrorFable tile by mistake (the window had moved), cancelled that load, and then closed with its X a window that turned out to be the **original** editor (`QUIT_EDITOR`, clean exit, nothing unsaved: everything had been saved just before). The second instance exited by itself. UEFN was restarted on MotelHorrorFable, and the level was verified identical (655 actors, same tag counts, flags). One leftover nav actor file from §2 test 3 (`UEFNNavMesh_Medium`, which was not loaded in the level) was deleted by the next save.
